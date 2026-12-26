@@ -33,7 +33,7 @@ class Gallery(unittest.TestCase):
                 self.assertEqual(html.count("<h1>"), 1)
                 for other in build.COPY:
                     self.assertIn(f'href="/{other}/{route}"', html)
-                if route in ("stickers/office/", "stickers/daily/"):
+                if route in [f"stickers/{k}/" for k in build.MULTILINGUAL]:
                     variant = {"zh": "ZH", "zh-hant": "ZH", "en": "EN"}.get(code, "NoText")
                     self.assertIn(f"_{variant}_by_BerryUIKI_bot", html)
                     self.assertIn("poster-dialog", html)

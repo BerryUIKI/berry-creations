@@ -16,20 +16,20 @@ ALBUMS = {
 }
 # Populate only with verified WeChat album URLs and matching QR artwork.
 WECHAT = {"daily": 'https://sticker.weixin.qq.com/cgi-bin/mmemoticon-bin/emoticonview?oper=single&t=shop/detail&productid=aL2PCfwK/89qO7sF6/+I+UDhfwEjhec2ZNvdnLLJRd/O1mUqdwZIouvsIAO8jg7xNa51AVndBh70CSegMpELB06Ei+QZtsseUXhTyysG6dNs='}
-MULTILINGUAL = ("daily", "office")
+MULTILINGUAL = {"daily": "HuayuqiDaily", "office": "PixelOffice", "code": "BerryUIKICodeMode", "ai": "BerryUIKIAILab"}
 GALLERY_ROUTES = ["", "pets/huayuqi/", "characters/huayuqi/", "characters/dollarhua/", "characters/spirit/"]
 GALLERY_ROUTES.extend(f"stickers/{key}/" for key in ALBUMS)
 
 
 def album_art(key, locale):
-    if key not in ("office", "daily") or locale in ("zh", "zh-hant"):
+    if key not in MULTILINGUAL or locale in ("zh", "zh-hant"):
         return key
     return key + ("-en" if locale == "en" else "-neutral")
 
 
 def badge(key):
     # Actual gallery launch dates, in UTC. The browser expires labels without a rebuild.
-    launched = {"daily": "2026-12-26", "office": "2026-12-26"}
+    launched = dict.fromkeys(MULTILINGUAL, "2026-12-26")
     return f'<span class="fresh" hidden data-launched="{launched[key]}">NEW</span>' if key in launched else ""
 
 
@@ -85,7 +85,7 @@ def render(locale, route):
                 controls.append(f'<a {current} href="{root}stickers/{key}/{choice}/">{name}</a>')
             content += f'<div class="studio-tabs versions"><b>{g["version"]}</b>{"".join(controls)}</div>'
             variant = {"zh":"ZH", "en":"EN", "plain":"NoText"}[version]
-            slug = "PixelOffice" if key == "office" else ("BerryUIKIDaily" if variant == "ZH" else "HuayuqiDaily")
+            slug = "BerryUIKIDaily" if (key, variant) == ("daily", "ZH") else MULTILINGUAL[key]
             buttons = f'<a class="btn" href="https://t.me/addstickers/{slug}_{variant}_by_BerryUIKI_bot" {new_tab}>Telegram ↗</a>'
             if key in WECHAT and version == "zh":
                 url = esc(WECHAT[key])
