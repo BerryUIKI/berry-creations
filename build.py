@@ -106,7 +106,8 @@ def render(locale, route):
                 content += f'<a{current} href="{root}stickers/{key}/{path}/">{label}</a>'
             content += '</div>'
         if wx:
-            art = key + "-wx" if key != "ai" else "ai"
+            art = key + "-wx" if key != "ai" else "vibe"
+            notice = f'<p class="legacy-preview">{g["legacyPreview"]}</p>' if key == "ai" else ""
             caption = g["neutral"] if key in ("daily", "code") else g["captioned"]
             url = esc(WECHAT[key])
             content += f'<strong>WeChat · {caption}{price}</strong>'
@@ -114,7 +115,7 @@ def render(locale, route):
 <dialog class="wx {key}" aria-labelledby="wx-title">
 <form method="dialog"><button autofocus>× {g['closePreview']}</button></form>
 <h2 id="wx-title">✿ {g['scan']}</h2><strong>{title} · {caption}{price}</strong>
-<img src="/art/{key}-wechat.png" alt="{g['scan']}">
+{notice}<img src="/art/{key}-wechat.png" alt="{g['scan']}">
 <p>{g['hint']}</p><a class="btn wechat" href="{url}" {new_tab}>{g['store']} ↗</a>
 </dialog>"""
         elif key in MULTILINGUAL or key == "mood":
@@ -137,20 +138,19 @@ def render(locale, route):
             content += f'<div class="actions"><a class="btn" href="https://t.me/addstickers/{slug}_{variant}_by_BerryUIKI_bot" {new_tab}>Telegram ↗</a></div>'
         if version == "plain" or (wx and key in ("daily", "code")):
             content += f'<p class="note">{g["note"]}</p>'
-        pending = wx and key == "ai"
-        if pending:
-            art = "vibe"
-            content += f'<p>{g["viewWx"]}</p><img class="vibe-cover" src="/art/vibe-cover.jpg" alt="{title}">'
+        legacy = wx and key == "ai"
+        if legacy:
+            content += notice
         social = f"""<meta property="og:type" content="website">
 <meta property="og:title" content="{title} · BerryUIKI">
 <meta property="og:url" content="{SITE}{root}{route}">
 <meta property="og:image" content="{SITE}/art/{art}-cover.jpg">
 <meta property="og:image:width" content="1080"><meta property="og:image:height" content="567">
 <meta name="twitter:card" content="summary_large_image">"""
-        if pending:
-            content += f'<div class="poster-tools"><button data-share-album hidden>{g["share"]}</button></div>'
-        if not pending:
-            content += f"""
+        # Keep the current title card for sharing while the original artwork is on display.
+        if legacy:
+            art = "ai-v1"
+        content += f"""
 <div class="poster-tools">
   <button type="button" data-zoom hidden aria-haspopup="dialog">＋ {g['zoom']}</button>
   <button type="button" data-native-share hidden>{g['sharePack']}</button>
@@ -165,7 +165,7 @@ def render(locale, route):
         content += f'<h2>{g["chats"]}</h2><div class="chats">'
         for number, (question, answer) in zip(REPLIES[key], entry["chats"]):
             content += f'<figure><p>{esc(question)}</p>'
-            if not pending:
+            if not legacy:
                 # The only image URL is the signed, four-column composite poster.
                 x = 42 + ((number - 1) % 4) * 252.5
                 y = 150 + ((number - 1) // 4) * 252.5
