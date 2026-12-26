@@ -33,7 +33,8 @@
     "neutral": "无字版",
     "language": "语言",
     "dollarhua": "花有财",
-    "bio": "白发猫耳的设计师，喜欢招财，还藏着一点风水天赋。口头禅是「包能做的，但要加钱」。"
+    "bio": "白发猫耳的设计师，喜欢招财，还藏着一点风水天赋。口头禅是「包能做的，但要加钱」。",
+    "galleryHome": "展厅首页"
   },
   "zh-hant": {
     "newTab": "在新分頁開啟",
@@ -69,7 +70,8 @@
     "neutral": "無字版",
     "language": "語言",
     "dollarhua": "花有財",
-    "bio": "白髮貓耳的設計師，喜歡招財，還藏著一點風水天賦。口頭禪是「包能做的，但要加錢」。"
+    "bio": "白髮貓耳的設計師，喜歡招財，還藏著一點風水天賦。口頭禪是「包能做的，但要加錢」。",
+    "galleryHome": "展廳首頁"
   },
   "en": {
     "newTab": "Opens in a new tab",
@@ -105,7 +107,8 @@
     "neutral": "No text",
     "language": "Language",
     "dollarhua": "DollarHua",
-    "bio": "A cheerful designer with white cat ears and a knack for feng shui. “Sure, I can do it. That’ll cost extra!”"
+    "bio": "A cheerful designer with white cat ears and a knack for feng shui. “Sure, I can do it. That’ll cost extra!”",
+    "galleryHome": "Gallery"
   },
   "ja": {
     "newTab": "新しいタブで開く",
@@ -141,7 +144,8 @@
     "neutral": "文字なし",
     "language": "言語",
     "dollarhua": "DollarHua",
-    "bio": "白い猫耳がチャームポイントのデザイナー。実は風水も得意。「もちろんできるよ。追加料金でね！」"
+    "bio": "白い猫耳がチャームポイントのデザイナー。実は風水も得意。「もちろんできるよ。追加料金でね！」",
+    "galleryHome": "ギャラリー"
   },
   "ko": {
     "newTab": "새 탭에서 열기",
@@ -177,7 +181,8 @@
     "neutral": "글자 없음",
     "language": "언어",
     "dollarhua": "DollarHua",
-    "bio": "하얀 고양이 귀를 가진 디자이너. 풍수에도 소질이 있어요. “물론 할 수 있죠. 추가 요금이 있어요!”"
+    "bio": "하얀 고양이 귀를 가진 디자이너. 풍수에도 소질이 있어요. “물론 할 수 있죠. 추가 요금이 있어요!”",
+    "galleryHome": "갤러리"
   },
   "de": {
     "newTab": "Öffnet in neuem Tab",
@@ -213,7 +218,8 @@
     "neutral": "Ohne Text",
     "language": "Sprache",
     "dollarhua": "DollarHua",
-    "bio": "Eine fröhliche Designerin mit weißen Katzenohren und einem Talent für Feng-Shui. „Klar geht das. Kostet aber extra!“"
+    "bio": "Eine fröhliche Designerin mit weißen Katzenohren und einem Talent für Feng-Shui. „Klar geht das. Kostet aber extra!“",
+    "galleryHome": "Galerie"
   },
   "fr": {
     "newTab": "Ouvre un nouvel onglet",
@@ -249,6 +255,7 @@
     "neutral": "Sans texte",
     "language": "Langue",
     "dollarhua": "DollarHua",
-    "bio": "Une designer aux oreilles de chat blanches avec un don pour le feng shui. « Bien sûr, mais il y aura un supplément ! »"
+    "bio": "Une designer aux oreilles de chat blanches avec un don pour le feng shui. « Bien sûr, mais il y aura un supplément ! »",
+    "galleryHome": "Galerie"
   }
 }

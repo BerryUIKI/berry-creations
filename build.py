@@ -118,20 +118,21 @@ def render(locale, route):
     options = "".join(f'<a lang="{l["htmlLang"]}" href="/{l["code"]}/{route}">{l["label"]}</a>' for l in LANGS)
     alternate = "".join(f'<link rel="alternate" hreflang="{l["hreflang"]}" href="{SITE}/{l["code"]}/{route}">' for l in LANGS)
     loc = next(l for l in LANGS if l["code"] == locale)
-    nav = ""
+    active = ' aria-current="page"' if not route else ""
+    nav = f'<a href="{root}"{active}>{g["galleryHome"]}</a>'
     for section, label in (("characters/", "characters"),("stickers/", "stickers"),("pets/huayuqi/", "pets")):
         current = ' aria-current="page"' if route.startswith(section) else ""
         nav += f'<a href="{root}{section}"{current}>{g[label]}</a>'
     return f"""<!doctype html>
 <html lang="{loc['htmlLang']}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} · BerryUIKI</title><meta name="description" content="{title} · {g['intro']}">
+<title>{title if not route else title + ' · BerryUIKI'}</title><meta name="description" content="{title} · {g['intro']}">
 <link rel="canonical" href="{SITE}{root}{route}">{alternate}
 <link rel="alternate" hreflang="x-default" href="{SITE}/en/{route}">
 <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css">
 <script>try{{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}}catch{{}}</script>
 <script defer src="/gallery.js"></script></head>
-<body><header><a class="brand" href="{root}"><img src="/favicon.svg" alt="" width="32" height="32">BerryUIKI</a>
+<body><header><a class="brand" href="https://berryuiki.com/{locale}/" title="{g['back']}" aria-label="BerryUIKI · {g['back']}"><img src="/favicon.svg" alt="" width="32" height="32">BerryUIKI</a>
 <nav>{nav}</nav><details class="langs"><summary aria-label="{g['language']}">{loc['short']} ▾</summary><div>{options}</div></details>
 <button id="theme" aria-label="{g['theme']}">◐</button></header>
 <main>{heading}{content}</main>

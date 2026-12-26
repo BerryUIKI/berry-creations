@@ -21,6 +21,8 @@ class Gallery(unittest.TestCase):
                 html = build.render(code, route)
                 self.assertEqual(html, (build.OUT / code / route / 'index.html').read_text())
                 Links().feed(html)
+                self.assertIn(f'class="brand" href="https://berryuiki.com/{code}/"', html)
+                self.assertIn(f'<nav><a href="/{code}/"', html)
                 if route in ("", "characters/"):
                     self.assertLess(html.index("figure huayuqi"), html.index("figure dollarhua"))
                     self.assertLess(html.index("figure dollarhua"), html.index("figure spirit"))
