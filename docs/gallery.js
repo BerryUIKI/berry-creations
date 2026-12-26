@@ -74,19 +74,6 @@ document.addEventListener('keydown', e => {
   }
 });
 
-const wechat = document.querySelector('[data-qr]');
-if (wechat && typeof HTMLDialogElement !== 'undefined') {
-  const modal = document.querySelector('.wx');
-  wechat.setAttribute('aria-haspopup', 'dialog');
-  wechat.removeAttribute('aria-description');
-  wechat.removeAttribute('title');
-  wechat.onclick = event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-    event.preventDefault();
-    modal.showModal();
-  };
-  modal.onclick = event => { if (event.target === modal) modal.close(); };
-}
 const share = document.querySelector('[data-native-share]');
 if (share && navigator.share) {
   share.hidden = false;
@@ -99,4 +86,60 @@ if (share && navigator.share) {
 for (const tag of document.querySelectorAll('[data-launched]')) {
   const age = Date.now() - Date.parse(tag.dataset.launched);
   tag.hidden = !(age >= 0 && age < 14 * 86400000);
+}
+
+// Preserve the native link and details controls on touch screens and without JS.
+const install = document.querySelector('.install');
+if (install) {
+  const qr = install.querySelector('.qr');
+  const trigger = qr.querySelector('summary');
+  let timer;
+  let pinned = false;
+  function closeQR() {
+    clearTimeout(timer);
+    pinned = false;
+    qr.open = false;
+  }
+  function positionQR() {
+    const rect = install.getBoundingClientRect();
+    const below = innerHeight - rect.bottom;
+    const above = rect.top > below;
+    qr.classList.toggle('above', above);
+    qr.querySelector('.qr-card').style.maxHeight = Math.max(140, (above ? rect.top : below) - 24) + 'px';
+  }
+  install.addEventListener('pointerenter', e => {
+    clearTimeout(timer);
+    if (e.pointerType === 'mouse' && !qr.open) {
+      timer = setTimeout(() => { positionQR(); qr.open = true; }, 140);
+    }
+  });
+  install.addEventListener('pointerleave', () => {
+    clearTimeout(timer);
+    if (!pinned) timer = setTimeout(closeQR, 240);
+  });
+  trigger.onclick = e => {
+    e.preventDefault();
+    clearTimeout(timer);
+    if (pinned) return closeQR();
+    pinned = true;
+    positionQR();
+    qr.open = true;
+  };
+  install.querySelector('a').addEventListener('click', closeQR);
+  document.addEventListener('pointerdown', e => { if (!install.contains(e.target)) closeQR(); });
+  document.addEventListener('focusin', e => { if (!install.contains(e.target)) closeQR(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeQR(); });
+  window.addEventListener('resize', () => { if (qr.open) positionQR(); });
+}
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const messages = new IntersectionObserver(entries => {
+    let order = 0;
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.style.setProperty('--delay', (order++ * 480) + 'ms');
+      entry.target.classList.add('sent');
+      messages.unobserve(entry.target);
+    }
+  }, {rootMargin: '0px 0px 0px 0px'});
+  document.querySelectorAll('.chats figure').forEach(row => messages.observe(row));
 }
