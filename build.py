@@ -50,6 +50,19 @@ def badge(key):
     return f'<span class="fresh" hidden data-launched="{launched[key]}">NEW</span>' if key in launched else ""
 
 
+def platform_action(label, url, image, detail, hint, new_tab, wx=False):
+    icon = """<svg width="21" height="21" viewBox="0 0 21 21" fill="currentColor" aria-hidden="true">
+<path fill-rule="evenodd" d="M1 1h8v8H1zM3 3v4h4V3zM12 1h8v8h-8zM14 3v4h4V3zM1 12h8v8H1zM3 14v4h4v-4z"/>
+<path d="M4 4h2v2H4zM15 4h2v2h-2zM4 15h2v2H4zM11 11h4v4h-4zM17 11h3v2h-3zM17 15h3v5h-2v-3h-3v3h-4v-3h4v-2z"/></svg>"""
+    service = "wechat" if wx else "telegram"
+    return f"""<div class="actions"><div class="install {service}">
+<a href="{url}" {new_tab}>{label} ↗</a>
+<details class="qr"><summary aria-label="{label} · QR">{icon}</summary>
+<div class="qr-card"><strong>{detail}</strong>
+<img src="/art/{image}.png" alt="{label} QR" width="210" height="210">{hint}</div>
+</details></div></div>"""
+
+
 def render(locale, route):
     g = {key: esc(value) for key, value in COPY[locale].items()}
     root = f"/{locale}/"
@@ -96,9 +109,10 @@ def render(locale, route):
         content += f'<p class="story">{esc(entry["story"])}</p>'
         version = route.split("/")[2] or default_version(key, locale)
         wx = version == "wechat"
+        wechat = "微信" if locale in ("zh", "zh-hant") else "WeChat"
         price = f' · {g["price"]}' if key == "code" else ""
         if key in MULTILINGUAL:
-            platforms = [("wechat", "WeChat" + price), ("en" if locale == "en" else
+            platforms = [("wechat", wechat + price), ("en" if locale == "en" else
                          "zh" if locale in ("zh", "zh-hant") else "plain", "Telegram")]
             content += '<div class="studio-tabs platforms">'
             for path, label in platforms:
@@ -110,14 +124,10 @@ def render(locale, route):
             notice = f'<p class="legacy-preview">{g["legacyPreview"]}</p>' if key == "ai" else ""
             caption = g["neutral"] if key in ("daily", "code") else g["captioned"]
             url = esc(WECHAT[key])
-            content += f'<strong>WeChat · {caption}{price}</strong>'
-            content += f"""<div class="actions"><a class="btn wechat" data-qr href="{url}" {new_tab}>{g["wechat"]}{price}</a></div>
-<dialog class="wx {key}" aria-labelledby="wx-title">
-<form method="dialog"><button autofocus>× {g['closePreview']}</button></form>
-<h2 id="wx-title">✿ {g['scan']}</h2><strong>{title} · {caption}{price}</strong>
-{notice}<img src="/art/{key}-wechat.png" alt="{g['scan']}">
-<p>{g['hint']}</p><a class="btn wechat" href="{url}" {new_tab}>{g['store']} ↗</a>
-</dialog>"""
+            content += f'<strong>{wechat} · {caption}{price}</strong>'
+            content += platform_action(wechat + price, url, key + "-wechat",
+                                       f"{title} · {caption}{price}",
+                                       notice + f'<p>{g["hint"]}</p>', new_tab, wx=True)
         elif key in MULTILINGUAL or key == "mood":
             if key == "ai":
                 content += '<strong>Telegram · AI Lab</strong>'
@@ -135,7 +145,10 @@ def render(locale, route):
             slug = "BerryUIKIMoodAlbum" if key == "mood" else MULTILINGUAL[key]
             if (key, variant) == ("daily", "ZH"):
                 slug = "BerryUIKIDaily"
-            content += f'<div class="actions"><a class="btn" href="https://t.me/addstickers/{slug}_{variant}_by_BerryUIKI_bot" {new_tab}>Telegram ↗</a></div>'
+            destination = f"https://t.me/addstickers/{slug}_{variant}_by_BerryUIKI_bot"
+            edition = {"zh": "中文", "en": "English", "plain": g["neutral"]}[version]
+            content += platform_action("Telegram", destination, art + "-telegram",
+                                       f"{title} · {edition}", "", new_tab)
         if version == "plain" or (wx and key in ("daily", "code")):
             content += f'<p class="note">{g["note"]}</p>'
         legacy = wx and key == "ai"
@@ -162,21 +175,25 @@ def render(locale, route):
 </dialog>
 <img class="studio-poster" width="1080" height="1745" src="{media}{art}.jpg" alt="{title} · {count} {g['stickers']}">
 <p>© BerryUIKI</p>"""
+        sheet = key + "-wx" if wx else art
         content += f'<h2>{g["chats"]}</h2><div class="chats">'
-        for number, (question, answer) in zip(REPLIES[key], entry["chats"]):
-            content += f'<figure><p>{esc(question)}</p>'
-            if not legacy:
-                # The only image URL is the signed, four-column composite poster.
-                x = 42 + ((number - 1) % 4) * 252.5
-                y = 150 + ((number - 1) // 4) * 252.5
-                content += (f'<span class="reply" aria-hidden="true" style="background-image:url(/art/{art}.jpg);'
-                            f'background-position:{x/841.5*100:.3f}% {y/1506.5*100:.3f}%"></span>')
-            content += f'<figcaption>{esc(answer)}</figcaption></figure>'
+        if legacy:
+            content += f'<small>AI v1 · {g["neutral"]}</small>'
+        for i, (question, answer) in enumerate(entry["chats"]):
+            content += f"""<figure><p class="incoming">{esc(question)}</p>
+<div class="outgoing"><span class="reply {key}" aria-hidden="true"
+ style="background-image:url(/art/chat-{sheet}.webp);background-position:{i*50}% 0"></span></div>
+<figcaption>{esc(answer)}</figcaption></figure>"""
         content += '</div>'
-        if character != "spirit":
-            related = [k for k, (who, _) in ALBUMS.items() if who == character and k != key][:2]
-            links = "".join(f'<a href="{root}stickers/{k}/" {new_tab}>{g[k]} ↗</a>' for k in related)
-            content += f'<h2>{g["more"]}</h2><div class="studio-tabs">{links}<a href="{root}characters/dollarhua/">{g["dollarhua"]} →</a></div>'
+        related = [k for k, (who, _) in ALBUMS.items() if who == character and k != key][:3]
+        if related:
+            content += f'<h2>{g["more"]}</h2><div class="studio-grid related">'
+            for k in related:
+                cover = album_art(k, locale)
+                content += f"""<a href="{root}stickers/{k}/" {new_tab}>
+<img loading="lazy" src="{media}{cover}-cover.jpg" width="1080" height="567" alt="">
+<strong>{g[k]} ↗</strong><small>{g[character]} · {ALBUMS[k][1]}</small></a>"""
+            content += '</div>'
     else:
         selected = route.split("/")[1] if route.startswith("characters/") and route != "characters/" else "all"
         title = g[selected] if selected != "all" else g["stickers"]
