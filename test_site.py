@@ -34,9 +34,14 @@ class Gallery(unittest.TestCase):
                 for other in build.COPY:
                     self.assertIn(f'href="/{other}/{route}"', html)
                 if route in [f"stickers/{k}/" for k in build.MULTILINGUAL]:
-                    variant = {"zh": "ZH", "zh-hant": "ZH", "en": "EN"}.get(code, "NoText")
-                    self.assertIn(f"_{variant}_by_BerryUIKI_bot", html)
-                    self.assertIn("poster-dialog", html)
+                    self.assertEqual("data-qr" in html, code in ("zh","zh-hant"))
+                if route == "stickers/mood/":
+                    self.assertIn("BerryUIKIMoodAlbum_NoText_by_BerryUIKI_bot", html)
+                    self.assertNotIn("versions", html)
+                if route.startswith("stickers/") and route != "stickers/":
+                    self.assertEqual(html.count("<figcaption>"), 3)
+                    self.assertIn('class="story"', html)
+                self.assertNotIn("/stickers/debug/", html)
 
     def test_variant_pages(self):
         for lang in build.COPY:
@@ -45,8 +50,16 @@ class Gallery(unittest.TestCase):
                 html = build.render(lang, route)
                 self.assertEqual(html, (build.OUT / lang / route / "index.html").read_text())
                 Links().feed(html)
-                suffix = {"zh":"ZH","en":"EN","plain":"NoText"}[variant]
-                self.assertIn(f"_{suffix}_by_BerryUIKI_bot", html)
-                self.assertEqual("data-qr" in html, pack == "daily" and variant == "zh")
+                if variant == "wechat":
+                    self.assertIn("data-qr", html)
+                    self.assertNotIn("t.me/addstickers", html)
+                    self.assertIn(f"/art/{pack}-wechat.png", html)
+                    if pack in ("daily", "code", "office"):
+                        self.assertIn(f"/art/{pack}-wx.jpg", html)
+                    self.assertEqual(build.COPY[lang]["price"] in html, pack == "code")
+                else:
+                    suffix = {"zh":"ZH","en":"EN","plain":"NoText"}[variant]
+                    self.assertIn(f"_{suffix}_by_BerryUIKI_bot", html)
+                    self.assertNotIn("data-qr", html)
                 self.assertIn('property="og:image"', html)
                 self.assertIn('data-share-album', html)

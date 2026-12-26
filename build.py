@@ -10,18 +10,34 @@ COPY = json.loads(Path("copy.json").read_text())
 esc_attr = esc
 PET_REPO = "https://github.com/BerryUIKI/Huayuqi-Pet-Releases"
 ALBUMS = {
+    "mood": ("huayuqi", 24),
     "daily": ("huayuqi", 24), "office": ("huayuqi", 24),
     "code": ("huayuqi", 24), "ai": ("huayuqi", 24),
-    "ghost": ("spirit", 24), "debug": ("huayuqi", 12),
+    "ghost": ("spirit", 24),
 }
 # Populate only with verified WeChat album URLs and matching QR artwork.
 WECHAT = {"daily": 'https://sticker.weixin.qq.com/cgi-bin/mmemoticon-bin/emoticonview?oper=single&t=shop/detail&productid=aL2PCfwK/89qO7sF6/+I+UDhfwEjhec2ZNvdnLLJRd/O1mUqdwZIouvsIAO8jg7xNa51AVndBh70CSegMpELB06Ei+QZtsseUXhTyysG6dNs='}
+WECHAT.update(code="https://w.url.cn/s/ABlAQ8I", office="https://w.url.cn/s/AuuGX7j",
+              ai="https://w.url.cn/s/AUfcLoR")
+STORIES = json.loads(Path("stories.json").read_text())
+REPLIES = {"daily": (17, 19, 24), "office": (3, 18, 22), "code": (2, 5, 22),
+           "ai": (7, 16, 24), "mood": (3, 23, 24), "ghost": (1, 14, 12)}
 MULTILINGUAL = {"daily": "HuayuqiDaily", "office": "PixelOffice", "code": "BerryUIKICodeMode", "ai": "BerryUIKIAILab"}
 GALLERY_ROUTES = ["", "pets/huayuqi/", "characters/huayuqi/", "characters/dollarhua/", "characters/spirit/"]
 GALLERY_ROUTES.extend(f"stickers/{key}/" for key in ALBUMS)
 
 
+def default_version(key, locale):
+    if locale in ("zh", "zh-hant") and key in WECHAT:
+        return "wechat"
+    return "en" if locale == "en" else "plain"
+
+
 def album_art(key, locale):
+    if default_version(key, locale) == "wechat":
+        if key == "ai":
+            return "vibe"
+        return key + "-wx"
     if key not in MULTILINGUAL or locale in ("zh", "zh-hant"):
         return key
     return key + ("-en" if locale == "en" else "-neutral")
@@ -30,6 +46,7 @@ def album_art(key, locale):
 def badge(key):
     # Actual gallery launch dates, in UTC. The browser expires labels without a rebuild.
     launched = dict.fromkeys(MULTILINGUAL, "2026-12-26")
+    launched["mood"] = "2026-12-26"
     return f'<span class="fresh" hidden data-launched="{launched[key]}">NEW</span>' if key in launched else ""
 
 
@@ -75,35 +92,65 @@ def render(locale, route):
         title = g[key]
         content = f"""<a class="album-link" href="{root}characters/{character}/">← {g[character]} · {count}</a>"""
         art = album_art(key, locale)
+        entry = STORIES[locale][key]
+        content += f'<p class="story">{esc(entry["story"])}</p>'
+        version = route.split("/")[2] or default_version(key, locale)
+        wx = version == "wechat"
+        price = f' · {g["price"]}' if key == "code" else ""
         if key in MULTILINGUAL:
-            version = route.split("/")[2] or {"zh":"zh", "zh-hant":"zh", "en":"en"}.get(locale, "plain")
-            art = key + {"zh":"", "en":"-en", "plain":"-neutral"}[version]
-            variants = {"zh":"中文", "en":"English", "plain":g["neutral"]}
-            controls = []
-            for choice, name in variants.items():
-                current = ' aria-current="page"' if choice == version else ""
-                controls.append(f'<a {current} href="{root}stickers/{key}/{choice}/">{name}</a>')
-            content += f'<div class="studio-tabs versions"><b>{g["version"]}</b>{"".join(controls)}</div>'
-            variant = {"zh":"ZH", "en":"EN", "plain":"NoText"}[version]
-            slug = "BerryUIKIDaily" if (key, variant) == ("daily", "ZH") else MULTILINGUAL[key]
-            buttons = f'<a class="btn" href="https://t.me/addstickers/{slug}_{variant}_by_BerryUIKI_bot" {new_tab}>Telegram ↗</a>'
-            if key in WECHAT and version == "zh":
-                url = esc(WECHAT[key])
-                buttons = f'<a class="btn wechat" data-qr href="{url}" {new_tab}>{g["wechat"]}</a>' + buttons
-                content += f"""<dialog class="wx" aria-labelledby="wx-title">
+            platforms = [("wechat", "WeChat" + price), ("en" if locale == "en" else
+                         "zh" if locale in ("zh", "zh-hant") else "plain", "Telegram")]
+            content += '<div class="studio-tabs platforms">'
+            for path, label in platforms:
+                current = ' aria-current="page"' if (path == "wechat") == wx else ""
+                content += f'<a{current} href="{root}stickers/{key}/{path}/">{label}</a>'
+            content += '</div>'
+        if wx:
+            art = key + "-wx" if key != "ai" else "ai"
+            caption = g["neutral"] if key in ("daily", "code") else g["captioned"]
+            url = esc(WECHAT[key])
+            content += f'<strong>WeChat · {caption}{price}</strong>'
+            content += f"""<div class="actions"><a class="btn wechat" data-qr href="{url}" {new_tab}>{g["wechat"]}{price}</a></div>
+<dialog class="wx {key}" aria-labelledby="wx-title">
 <form method="dialog"><button autofocus>× {g['closePreview']}</button></form>
-<h2 id="wx-title">{g['scan']}</h2><strong>{title} · 中文</strong>
-<img src="/art/{key}-wechat.png" alt="{g['scan']}" width="444" height="444">
+<h2 id="wx-title">✿ {g['scan']}</h2><strong>{title} · {caption}{price}</strong>
+<img src="/art/{key}-wechat.png" alt="{g['scan']}">
 <p>{g['hint']}</p><a class="btn wechat" href="{url}" {new_tab}>{g['store']} ↗</a>
 </dialog>"""
-            content += f'<div class="actions">{buttons}</div>'
+        elif key in MULTILINGUAL or key == "mood":
+            if key == "ai":
+                content += '<strong>Telegram · AI Lab</strong>'
+            if key in MULTILINGUAL:
+                art = key + {"zh":"", "en":"-en", "plain":"-neutral"}[version]
+                content += f'<div class="studio-tabs versions"><b>{g["version"]}</b>'
+                for choice, name in (("zh","中文"), ("en","English"), ("plain",g["neutral"])):
+                    current = ' aria-current="page"' if choice == version else ""
+                    content += f'<a{current} href="{root}stickers/{key}/{choice}/">{name}</a>'
+                content += '</div>'
+            else:
+                version = "plain"
+                content += f'<strong>Telegram · {g["neutral"]}</strong>'
+            variant = {"zh":"ZH", "en":"EN", "plain":"NoText"}[version]
+            slug = "BerryUIKIMoodAlbum" if key == "mood" else MULTILINGUAL[key]
+            if (key, variant) == ("daily", "ZH"):
+                slug = "BerryUIKIDaily"
+            content += f'<div class="actions"><a class="btn" href="https://t.me/addstickers/{slug}_{variant}_by_BerryUIKI_bot" {new_tab}>Telegram ↗</a></div>'
+        if version == "plain" or (wx and key in ("daily", "code")):
+            content += f'<p class="note">{g["note"]}</p>'
+        pending = wx and key == "ai"
+        if pending:
+            art = "vibe"
+            content += f'<p>{g["viewWx"]}</p><img class="vibe-cover" src="/art/vibe-cover.jpg" alt="{title}">'
         social = f"""<meta property="og:type" content="website">
 <meta property="og:title" content="{title} · BerryUIKI">
 <meta property="og:url" content="{SITE}{root}{route}">
 <meta property="og:image" content="{SITE}/art/{art}-cover.jpg">
 <meta property="og:image:width" content="1080"><meta property="og:image:height" content="567">
 <meta name="twitter:card" content="summary_large_image">"""
-        content += f"""
+        if pending:
+            content += f'<div class="poster-tools"><button data-share-album hidden>{g["share"]}</button></div>'
+        if not pending:
+            content += f"""
 <div class="poster-tools">
   <button type="button" data-zoom hidden aria-haspopup="dialog">＋ {g['zoom']}</button>
   <button type="button" data-native-share hidden>{g['sharePack']}</button>
@@ -113,8 +160,19 @@ def render(locale, route):
   <form method="dialog"><button autofocus>× {g['closePreview']}</button></form>
   <div class="poster-scroll" tabindex="0"></div>
 </dialog>
-<img class="studio-poster" width="1080" height="{988 if count == 12 else 1745}" src="{media}{art}.jpg" alt="{title} · {count} {g['stickers']}">
+<img class="studio-poster" width="1080" height="1745" src="{media}{art}.jpg" alt="{title} · {count} {g['stickers']}">
 <p>© BerryUIKI</p>"""
+        content += f'<h2>{g["chats"]}</h2><div class="chats">'
+        for number, (question, answer) in zip(REPLIES[key], entry["chats"]):
+            content += f'<figure><p>{esc(question)}</p>'
+            if not pending:
+                # The only image URL is the signed, four-column composite poster.
+                x = 42 + ((number - 1) % 4) * 252.5
+                y = 150 + ((number - 1) // 4) * 252.5
+                content += (f'<span class="reply" aria-hidden="true" style="background-image:url(/art/{art}.jpg);'
+                            f'background-position:{x/841.5*100:.3f}% {y/1506.5*100:.3f}%"></span>')
+            content += f'<figcaption>{esc(answer)}</figcaption></figure>'
+        content += '</div>'
         if character != "spirit":
             related = [k for k, (who, _) in ALBUMS.items() if who == character and k != key][:2]
             links = "".join(f'<a href="{root}stickers/{k}/" {new_tab}>{g[k]} ↗</a>' for k in related)
@@ -176,7 +234,7 @@ def render(locale, route):
 <a href="https://github.com/BerryUIKI/berry-creations" {new_tab}>GitHub ↗</a></footer></body></html>"""
 
 
-VERSIONS = [f"stickers/{key}/{v}/" for key in MULTILINGUAL for v in ("zh", "en", "plain")]
+VERSIONS = [f"stickers/{key}/{v}/" for key in MULTILINGUAL for v in ("zh", "en", "plain", "wechat")]
 
 
 def build():
