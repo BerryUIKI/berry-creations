@@ -79,17 +79,13 @@ header{gap:6px}header summary,#theme{padding:7px 8px}
 .wechat{background:#a8efbf;color:#163324}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
 .fresh{background:var(--pink);color:var(--accent);font:700 12px monospace;padding:4px 6px;margin-right:8px;border-radius:6px}
-.versions b{color:var(--soft)}
 @media(max-width:700px){
 body:has(.actions){padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 .actions{position:fixed;bottom:0;left:0;right:0;z-index:3;background:var(--card);border-top:2px solid var(--line);padding:12px 14px calc(12px + env(safe-area-inset-bottom));flex-wrap:nowrap}
-.versions{gap:6px}.versions b{width:100%}
 .poster-tools button{font-size:13px}
 }
 .story{max-width:46em;color:var(--soft);font-size:clamp(17px,2vw,20px);line-height:1.8;margin:22px 0}
 .note,figcaption{color:var(--soft);font-size:14px}
-.platforms{border-bottom:1px dashed var(--line);padding-bottom:16px}
-.platforms a:first-child[aria-current]{background:#a8efbf;color:#163324}
 .actions{margin-top:12px}
 .install>a,.qr summary{touch-action:manipulation}
 main h1{overflow-wrap:anywhere}
@@ -97,7 +93,8 @@ main h1{overflow-wrap:anywhere}
 .install{display:flex;position:relative;border:2px solid var(--line);border-radius:12px;box-shadow:3px 4px var(--line);font-weight:700}
 .telegram{background:#a5dfff;color:#132f4e}
 .install>a,.qr summary{display:flex;justify-content:center;align-items:center;min-height:46px}
-.install>a{flex:1;padding:9px 18px}
+.install>a{flex:1;flex-direction:column;padding:8px 18px;line-height:1.35;min-width:144px}
+.install small{font-size:12px;font-weight:400;margin-top:2px;text-align:center}
 .qr summary{padding:0 14px;border:0;border-left:1px solid #20204045;border-radius:0;background:transparent;color:inherit;list-style:none}
 .qr summary::-webkit-details-marker{display:none}
 .qr summary:hover,.qr[open] summary,.install>a:hover{background:#ffffff36;box-shadow:none}
@@ -107,7 +104,9 @@ main h1{overflow-wrap:anywhere}
 .qr-card p{font-size:13px;font-weight:400;margin:10px 0 0}
 .qr-card .legacy-preview{padding:6px}
 @media(max-width:700px){
-.install{flex:1}.qr-card{left:50%;transform:translateX(-50%);top:auto;bottom:calc(100% + 10px)}
+.install{flex:1;min-width:0}.install>a{padding:7px 2px;min-width:0;font-size:15px}
+.install small{font-size:11px}
+.qr{display:none}
 }
 .chats{width:min(100%,700px);margin:32px auto 54px}
 .chats figure{margin:0 0 36px;display:flex;flex-direction:column;align-items:end;gap:10px}
@@ -122,3 +121,14 @@ main h1{overflow-wrap:anywhere}
 @keyframes receive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes send{from{opacity:0;transform:translate(10px,22px) scale(.76) rotate(5deg)}to{opacity:1;transform:none}}
 }
+#preview{scroll-margin-top:16px}
+.versions{margin-top:22px;width:fit-content;max-width:100%;font-size:14px;color:var(--soft)}
+.versions summary{padding:6px 0;background:none;border:0;font-weight:500;list-style:none}
+.versions summary:hover{box-shadow:none;color:var(--accent)}
+.versions a{display:block;padding:11px 14px;border-bottom:1px solid var(--dot);background:var(--card)}
+.versions a:hover{background:var(--purple)}
+@media(hover:none) and (pointer:coarse){.qr{display:none}}
+.versions summary{display:flex;gap:8px;align-items:center;min-height:44px}
+.versions summary::-webkit-details-marker{display:none}
+.versions summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.versions[open] summary::after{transform:translateY(2px) rotate(225deg)}

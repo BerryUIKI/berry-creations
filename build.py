@@ -50,17 +50,18 @@ def badge(key):
     return f'<span class="fresh" hidden data-launched="{launched[key]}">NEW</span>' if key in launched else ""
 
 
-def platform_action(label, url, image, detail, hint, new_tab, wx=False):
+def platform_action(label, url, image, detail, hint, new_tab, wx=False, subtitle=""):
     icon = """<svg width="21" height="21" viewBox="0 0 21 21" fill="currentColor" aria-hidden="true">
 <path fill-rule="evenodd" d="M1 1h8v8H1zM3 3v4h4V3zM12 1h8v8h-8zM14 3v4h4V3zM1 12h8v8H1zM3 14v4h4v-4z"/>
 <path d="M4 4h2v2H4zM15 4h2v2h-2zM4 15h2v2H4zM11 11h4v4h-4zM17 11h3v2h-3zM17 15h3v5h-2v-3h-3v3h-4v-3h4v-2z"/></svg>"""
     service = "wechat" if wx else "telegram"
-    return f"""<div class="actions"><div class="install {service}">
-<a href="{url}" {new_tab}>{label} ↗</a>
+    sub = f"<small>{subtitle}</small>" if subtitle else ""
+    return f"""<div class="install {service}">
+<a href="{url}" {new_tab}><span>{label} ↗</span>{sub}</a>
 <details class="qr"><summary aria-label="{label} · QR">{icon}</summary>
 <div class="qr-card"><strong>{detail}</strong>
 <img src="/art/{image}.png" alt="{label} QR" width="210" height="210">{hint}</div>
-</details></div></div>"""
+</details></div>"""
 
 
 def render(locale, route):
@@ -110,49 +111,40 @@ def render(locale, route):
         version = route.split("/")[2] or default_version(key, locale)
         wx = version == "wechat"
         wechat = "微信" if locale in ("zh", "zh-hant") else "WeChat"
-        price = f' · {g["price"]}' if key == "code" else ""
-        if key in MULTILINGUAL:
-            platforms = [("wechat", wechat + price), ("en" if locale == "en" else
-                         "zh" if locale in ("zh", "zh-hant") else "plain", "Telegram")]
-            content += '<div class="studio-tabs platforms">'
-            for path, label in platforms:
-                current = ' aria-current="page"' if (path == "wechat") == wx else ""
-                content += f'<a{current} href="{root}stickers/{key}/{path}/">{label}</a>'
-            content += '</div>'
-        if wx:
-            art = key + "-wx" if key != "ai" else "vibe"
-            notice = f'<p class="legacy-preview">{g["legacyPreview"]}</p>' if key == "ai" else ""
+        legacy = wx and key == "ai"
+        notice = f'<p class="legacy-preview">{g["legacyPreview"]}</p>' if legacy else ""
+        if key in MULTILINGUAL or key == "mood":
+            editions = {"zh":"中文", "en":"English", "plain":g["neutral"]}
             caption = g["neutral"] if key in ("daily", "code") else g["captioned"]
-            url = esc(WECHAT[key])
-            content += f'<strong>{wechat} · {caption}{price}</strong>'
-            content += platform_action(wechat + price, url, key + "-wechat",
-                                       f"{title} · {caption}{price}",
-                                       notice + f'<p>{g["hint"]}</p>', new_tab, wx=True)
-        elif key in MULTILINGUAL or key == "mood":
-            if key == "ai":
-                content += '<strong>Telegram · AI Lab</strong>'
-            if key in MULTILINGUAL:
-                art = key + {"zh":"", "en":"-en", "plain":"-neutral"}[version]
-                content += f'<div class="studio-tabs versions"><b>{g["version"]}</b>'
-                for choice, name in (("zh","中文"), ("en","English"), ("plain",g["neutral"])):
-                    current = ' aria-current="page"' if choice == version else ""
-                    content += f'<a{current} href="{root}stickers/{key}/{choice}/">{name}</a>'
-                content += '</div>'
-            else:
-                version = "plain"
-                content += f'<strong>Telegram · {g["neutral"]}</strong>'
-            variant = {"zh":"ZH", "en":"EN", "plain":"NoText"}[version]
+            # A WeChat preview starts with the closest Telegram edition.
+            tg = ("plain" if key in ("daily", "code") else "zh") if wx else version
+            if key == "mood":
+                tg = version = "plain"
+            tg_art = key if key == "mood" else key + {"zh":"", "en":"-en", "plain":"-neutral"}[tg]
+            art = ("vibe" if legacy else key + "-wx") if wx else tg_art
+            content += '<div id="preview"></div><div class="actions">'
+            if key in WECHAT:
+                subtitle = caption + (f' · {g["price"]}' if key == "code" else "")
+                content += platform_action(wechat, esc(WECHAT[key]), key + "-wechat",
+                                           f"{title} · {caption}", notice + f'<p>{g["hint"]}</p>',
+                                           new_tab, wx=True, subtitle=subtitle)
+            variant = {"zh":"ZH", "en":"EN", "plain":"NoText"}[tg]
             slug = "BerryUIKIMoodAlbum" if key == "mood" else MULTILINGUAL[key]
-            if (key, variant) == ("daily", "ZH"):
+            if (key, tg) == ("daily", "ZH"):
                 slug = "BerryUIKIDaily"
             destination = f"https://t.me/addstickers/{slug}_{variant}_by_BerryUIKI_bot"
-            edition = {"zh": "中文", "en": "English", "plain": g["neutral"]}[version]
-            content += platform_action("Telegram", destination, art + "-telegram",
-                                       f"{title} · {edition}", "", new_tab)
-        if version == "plain" or (wx and key in ("daily", "code")):
-            content += f'<p class="note">{g["note"]}</p>'
-        legacy = wx and key == "ai"
-        if legacy:
+            edition = ("AI Lab · " if key == "ai" else "") + editions[tg]
+            content += platform_action("Telegram", destination, tg_art + "-telegram",
+                                       f"{title} · {edition}", "", new_tab, subtitle=edition)
+            content += '</div>'
+            if key in MULTILINGUAL:
+                choices = {"wechat": f"{wechat} · {caption}"}
+                choices.update({code: f"Telegram · {name}" for code, name in editions.items()})
+                content += f'<details class="versions"><summary>{g["preview"]} · {choices[version]}</summary>'
+                for choice, name in choices.items():
+                    if choice != version:
+                        content += f'<a href="{root}stickers/{key}/{choice}/#preview">{name}</a>'
+                content += '</details>'
             content += notice
         social = f"""<meta property="og:type" content="website">
 <meta property="og:title" content="{title} · BerryUIKI">
@@ -239,9 +231,9 @@ def render(locale, route):
 <title>{title if not route else title + ' · BerryUIKI'}</title><meta name="description" content="{title} · {g['intro']}">
 {social}<link rel="canonical" href="{SITE}{root}{route}">{alternate}
 <link rel="alternate" hreflang="x-default" href="{SITE}/en/{route}">
-<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css?v=direct1">
 <script>try{{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}}catch{{}}</script>
-<script defer src="/gallery.js"></script></head>
+<script defer src="/gallery.js?v=direct1"></script></head>
 <body><header><div class="identity"><a class="brand" href="https://berryuiki.com/{locale}/" title="{g['back']}" aria-label="BerryUIKI · {g['back']}"><img src="/favicon.svg" alt="" width="32" height="32">BerryUIKI</a>
 <span aria-hidden="true">/</span><a class="brand-section" href="{root}"{active}>{g['galleryHome']}</a></div>
 <nav>{nav}</nav><details class="langs"><summary aria-label="{g['language']}">{loc['short']} ▾</summary><div>{options}</div></details>
