@@ -15,15 +15,22 @@ ALBUMS = {
     "ghost": ("spirit", 24), "debug": ("huayuqi", 12),
 }
 # Populate only with verified WeChat album URLs and matching QR artwork.
-WECHAT = {}
+WECHAT = {"daily": 'https://sticker.weixin.qq.com/cgi-bin/mmemoticon-bin/emoticonview?oper=single&t=shop/detail&productid=aL2PCfwK/89qO7sF6/+I+UDhfwEjhec2ZNvdnLLJRd/O1mUqdwZIouvsIAO8jg7xNa51AVndBh70CSegMpELB06Ei+QZtsseUXhTyysG6dNs='}
+MULTILINGUAL = {"daily": "HuayuqiDaily", "office": "PixelOffice", "code": "BerryUIKICodeMode", "ai": "BerryUIKIAILab"}
 GALLERY_ROUTES = ["", "pets/huayuqi/", "characters/huayuqi/", "characters/dollarhua/", "characters/spirit/"]
 GALLERY_ROUTES.extend(f"stickers/{key}/" for key in ALBUMS)
 
 
 def album_art(key, locale):
-    if key not in ("office", "daily") or locale in ("zh", "zh-hant"):
+    if key not in MULTILINGUAL or locale in ("zh", "zh-hant"):
         return key
     return key + ("-en" if locale == "en" else "-neutral")
+
+
+def badge(key):
+    # Actual gallery launch dates, in UTC. The browser expires labels without a rebuild.
+    launched = dict.fromkeys(MULTILINGUAL, "2026-12-26")
+    return f'<span class="fresh" hidden data-launched="{launched[key]}">NEW</span>' if key in launched else ""
 
 
 def render(locale, route):
@@ -33,6 +40,7 @@ def render(locale, route):
     media = "/art/"
     new_tab = f'target="_blank" rel="noopener" aria-description="{g["newTab"]}"'
     title = g["title"]
+    social = ""
     content = ""
     if route == "pets/huayuqi/":
         title = g["huayuqi"] + " · Codex"
@@ -66,26 +74,51 @@ def render(locale, route):
         character, count = ALBUMS[key]
         title = g[key]
         content = f"""<a class="album-link" href="{root}characters/{character}/">← {g[character]} · {count}</a>"""
-        if key in ("daily", "office"):
-            variant = {"zh": "ZH", "zh-hant": "ZH", "en": "EN"}.get(locale, "NoText")
-            # Published Telegram short names remain stable across display name changes.
-            slug = "PixelOffice" if key == "office" else ("BerryUIKIDaily" if variant == "ZH" else "HuayuqiDaily")
-            content += f'<a class="btn btn-primary" href="https://t.me/addstickers/{slug}_{variant}_by_BerryUIKI_bot" {new_tab}>Telegram ↗</a>'
-        if key in WECHAT:
-            link, qr = WECHAT[key]
-            content += f"""<a class="btn btn-primary" href="{esc_attr(link)}" {new_tab}>{g['wechat']}</a>
-<img width="180" src="{esc_attr(qr)}" alt="{g['wechat']}">"""
+        art = album_art(key, locale)
+        if key in MULTILINGUAL:
+            version = route.split("/")[2] or {"zh":"zh", "zh-hant":"zh", "en":"en"}.get(locale, "plain")
+            art = key + {"zh":"", "en":"-en", "plain":"-neutral"}[version]
+            variants = {"zh":"中文", "en":"English", "plain":g["neutral"]}
+            controls = []
+            for choice, name in variants.items():
+                current = ' aria-current="page"' if choice == version else ""
+                controls.append(f'<a {current} href="{root}stickers/{key}/{choice}/">{name}</a>')
+            content += f'<div class="studio-tabs versions"><b>{g["version"]}</b>{"".join(controls)}</div>'
+            variant = {"zh":"ZH", "en":"EN", "plain":"NoText"}[version]
+            slug = "BerryUIKIDaily" if (key, variant) == ("daily", "ZH") else MULTILINGUAL[key]
+            buttons = f'<a class="btn" href="https://t.me/addstickers/{slug}_{variant}_by_BerryUIKI_bot" {new_tab}>Telegram ↗</a>'
+            if key in WECHAT and version == "zh":
+                url = esc(WECHAT[key])
+                buttons = f'<a class="btn wechat" data-qr href="{url}" {new_tab}>{g["wechat"]}</a>' + buttons
+                content += f"""<dialog class="wx" aria-labelledby="wx-title">
+<form method="dialog"><button autofocus>× {g['closePreview']}</button></form>
+<h2 id="wx-title">{g['scan']}</h2><strong>{title} · 中文</strong>
+<img src="/art/{key}-wechat.png" alt="{g['scan']}" width="444" height="444">
+<p>{g['hint']}</p><a class="btn wechat" href="{url}" {new_tab}>{g['store']} ↗</a>
+</dialog>"""
+            content += f'<div class="actions">{buttons}</div>'
+        social = f"""<meta property="og:type" content="website">
+<meta property="og:title" content="{title} · BerryUIKI">
+<meta property="og:url" content="{SITE}{root}{route}">
+<meta property="og:image" content="{SITE}/art/{art}-cover.jpg">
+<meta property="og:image:width" content="1080"><meta property="og:image:height" content="567">
+<meta name="twitter:card" content="summary_large_image">"""
         content += f"""
 <div class="poster-tools">
   <button type="button" data-zoom hidden aria-haspopup="dialog">＋ {g['zoom']}</button>
+  <button type="button" data-native-share hidden>{g['sharePack']}</button>
   <button type="button" data-share-album hidden>{g['share']}</button>
 </div>
 <dialog class="poster-dialog" aria-label="{title}">
   <form method="dialog"><button autofocus>× {g['closePreview']}</button></form>
   <div class="poster-scroll" tabindex="0"></div>
 </dialog>
-<img class="studio-poster" width="1080" height="{988 if count == 12 else 1745}" src="{media}{album_art(key, locale)}.jpg" alt="{title} · {count} {g['stickers']}">
+<img class="studio-poster" width="1080" height="{988 if count == 12 else 1745}" src="{media}{art}.jpg" alt="{title} · {count} {g['stickers']}">
 <p>© BerryUIKI</p>"""
+        if character != "spirit":
+            related = [k for k, (who, _) in ALBUMS.items() if who == character and k != key][:2]
+            links = "".join(f'<a href="{root}stickers/{k}/" {new_tab}>{g[k]} ↗</a>' for k in related)
+            content += f'<h2>{g["more"]}</h2><div class="studio-tabs">{links}<a href="{root}characters/dollarhua/">{g["dollarhua"]} →</a></div>'
     else:
         selected = route.split("/")[1] if route.startswith("characters/") and route != "characters/" else "all"
         title = g[selected] if selected != "all" else g["stickers"]
@@ -96,16 +129,18 @@ def render(locale, route):
             filters.append(f'<a href="{href}"{current}>{g[name]}</a>')
         cards = []
         for key, (character, count) in ALBUMS.items():
+            if route == "" and character == "spirit":
+                continue
             if selected not in ("all", character):
                 continue
             cards.append(f"""<a href="{root}stickers/{key}/" {new_tab}>
 <img loading="lazy" width="1080" height="567" src="{media}{album_art(key, locale)}-cover.jpg" alt="">
-<strong>{g[key]} ↗</strong><small>{g[character]} · {count}</small></a>""")
+<strong>{badge(key)}{g[key]} ↗</strong><small>{g[character]} · {count}</small></a>""")
         content = f'<div class="studio-tabs">{"".join(filters)}</div><div class="studio-grid">{"".join(cards)}</div>'
 
         if route in ("", "characters/"):
             title = g["home"] if not route else g["characters"]
-            figures = "".join(f'<a class="figure {name}" href="{root}characters/{name}/"><span class="face"></span>{g[name]} →</a>' for name in ("huayuqi","dollarhua","spirit"))
+            figures = "".join(f'<a class="figure {name}" href="{root}characters/{name}/"><span class="face"></span>{g[name]} →</a>' for name in (("huayuqi","dollarhua","spirit") if route else ("huayuqi","dollarhua")))
             content = f'<div class="figures">{figures}</div>' + f'<h2>{g["stickers"]} <a href="{root}stickers/">{g["all"]} →</a></h2><div class="studio-grid">{"".join(cards)}</div>'
     if not route:
         heading = f"""<section class="hero">
@@ -127,7 +162,7 @@ def render(locale, route):
 <html lang="{loc['htmlLang']}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title if not route else title + ' · BerryUIKI'}</title><meta name="description" content="{title} · {g['intro']}">
-<link rel="canonical" href="{SITE}{root}{route}">{alternate}
+{social}<link rel="canonical" href="{SITE}{root}{route}">{alternate}
 <link rel="alternate" hreflang="x-default" href="{SITE}/en/{route}">
 <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css">
 <script>try{{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}}catch{{}}</script>
@@ -141,9 +176,12 @@ def render(locale, route):
 <a href="https://github.com/BerryUIKI/berry-creations" {new_tab}>GitHub ↗</a></footer></body></html>"""
 
 
+VERSIONS = [f"stickers/{key}/{v}/" for key in MULTILINGUAL for v in ("zh", "en", "plain")]
+
+
 def build():
     paths = []
-    for route in GALLERY_ROUTES + ["characters/", "stickers/"]:
+    for route in GALLERY_ROUTES + VERSIONS + ["characters/", "stickers/"]:
         for code in COPY:
             path = OUT / code / route
             path.mkdir(parents=True, exist_ok=True)
