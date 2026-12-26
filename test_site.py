@@ -50,6 +50,9 @@ class Gallery(unittest.TestCase):
                 html = build.render(lang, route)
                 self.assertEqual(html, (build.OUT / lang / route / "index.html").read_text())
                 Links().feed(html)
+                legacy = variant == "wechat" and pack == "ai"
+                self.assertEqual(html.count(build.COPY[lang]["legacyPreview"]), 2 if legacy else 0)
+                self.assertEqual("/art/ai-v1.jpg" in html, legacy)
                 if variant == "wechat":
                     self.assertIn("data-qr", html)
                     self.assertNotIn("t.me/addstickers", html)

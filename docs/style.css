@@ -107,4 +107,4 @@ body:has(.actions){padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 .actions{margin-top:12px}
 main h1{overflow-wrap:anywhere}
 @media(max-width:760px){.chats{grid-template-columns:1fr}.reply{width:106px}}
-.vibe-cover{display:block;width:min(100%,660px);border-radius:20px}
+.legacy-preview{padding:12px 16px;border-left:4px solid var(--accent);background:var(--pink);border-radius:6px;max-width:62em;text-align:left}
