@@ -26,7 +26,7 @@
     "share": "复制链接",
     "home": "花雨琦创作展厅",
     "characters": "角色",
-    "intro": "花雨琦、花有财和小幽灵，把日常心情画成表情，陪你聊天和工作。",
+    "intro": "花雨琦和花有财的表情与创作，还有陪你工作的像素宠物。",
     "enter": "进入创作展厅",
     "back": "返回主站",
     "theme": "切换主题",
@@ -34,7 +34,13 @@
     "language": "语言",
     "dollarhua": "花有财",
     "bio": "白发猫耳的设计师，喜欢招财，还藏着一点风水天赋。口头禅是「包能做的，但要加钱」。",
-    "galleryHome": "创作展厅"
+    "galleryHome": "创作展厅",
+    "version": "表情语言",
+    "scan": "微信扫码添加",
+    "hint": "用微信扫一扫，或在微信中长按识别二维码。",
+    "store": "打开微信表情商店",
+    "more": "更多作品",
+    "sharePack": "分享专辑"
   },
   "zh-hant": {
     "newTab": "在新分頁開啟",
@@ -63,7 +69,7 @@
     "share": "複製連結",
     "home": "花雨琦創作展廳",
     "characters": "角色",
-    "intro": "花雨琦、花有財和小幽靈，把日常心情畫成貼圖，陪你聊天和工作。",
+    "intro": "花雨琦和花有財的貼圖與創作，還有陪你工作的像素寵物。",
     "enter": "進入創作展廳",
     "back": "返回主站",
     "theme": "切換主題",
@@ -71,7 +77,13 @@
     "language": "語言",
     "dollarhua": "花有財",
     "bio": "白髮貓耳的設計師，喜歡招財，還藏著一點風水天賦。口頭禪是「包能做的，但要加錢」。",
-    "galleryHome": "創作展廳"
+    "galleryHome": "創作展廳",
+    "version": "貼圖語言",
+    "scan": "微信掃碼新增",
+    "hint": "使用微信掃描，或在微信內長按辨識 QR 碼。",
+    "store": "開啟微信表情商店",
+    "more": "更多作品",
+    "sharePack": "分享專輯"
   },
   "en": {
     "newTab": "Opens in a new tab",
@@ -100,7 +112,7 @@
     "share": "Copy link",
     "home": "BerryUIKI Creations",
     "characters": "Characters",
-    "intro": "Meet BerryUIKI, DollarHua and Little Ghost in sticker packs and a pixel companion for your desktop.",
+    "intro": "Discover stickers by BerryUIKI and DollarHua, and meet your pixel desktop companion.",
     "enter": "Explore creations",
     "back": "Main site",
     "theme": "Switch theme",
@@ -108,7 +120,13 @@
     "language": "Language",
     "dollarhua": "DollarHua",
     "bio": "A cheerful designer with white cat ears and a knack for feng shui. “Sure, I can do it. That’ll cost extra!”",
-    "galleryHome": "Creations"
+    "galleryHome": "Creations",
+    "version": "Sticker language",
+    "scan": "Scan with WeChat",
+    "hint": "Scan in WeChat or press and hold the QR code inside WeChat.",
+    "store": "Open WeChat Sticker Store",
+    "more": "More creations",
+    "sharePack": "Share pack"
   },
   "ja": {
     "newTab": "新しいタブで開く",
@@ -137,7 +155,7 @@
     "share": "リンクをコピー",
     "home": "BerryUIKI Creations",
     "characters": "キャラクター",
-    "intro": "BerryUIKI、DollarHua と小さなおばけの日常を、スタンプとデスクトップペットで。",
+    "intro": "BerryUIKI と DollarHua の作品や、デスクトップで寄り添うピクセルペットを紹介します。",
     "enter": "作品を見る",
     "back": "メインサイト",
     "theme": "テーマ切替",
@@ -145,7 +163,13 @@
     "language": "言語",
     "dollarhua": "DollarHua",
     "bio": "白い猫耳がチャームポイントのデザイナー。実は風水も得意。「もちろんできるよ。追加料金でね！」",
-    "galleryHome": "創作展"
+    "galleryHome": "創作展",
+    "version": "スタンプの言語",
+    "scan": "WeChat で追加",
+    "hint": "WeChat でスキャンするか、WeChat 内で QR コードを長押ししてください。",
+    "store": "WeChat ストアを開く",
+    "more": "ほかの作品",
+    "sharePack": "共有"
   },
   "ko": {
     "newTab": "새 탭에서 열기",
@@ -174,7 +198,7 @@
     "share": "링크 복사",
     "home": "BerryUIKI Creations",
     "characters": "캐릭터",
-    "intro": "스티커와 데스크톱 펫으로 만나는 화위치, DollarHua와 꼬마 유령의 일상.",
+    "intro": "화위치와 DollarHua의 작품과 픽셀 데스크톱 펫을 만나 보세요.",
     "enter": "작품 보기",
     "back": "메인 사이트",
     "theme": "테마 전환",
@@ -182,7 +206,13 @@
     "language": "언어",
     "dollarhua": "DollarHua",
     "bio": "하얀 고양이 귀를 가진 디자이너. 풍수에도 소질이 있어요. “물론 할 수 있죠. 추가 요금이 있어요!”",
-    "galleryHome": "창작"
+    "galleryHome": "창작",
+    "version": "스티커 언어",
+    "scan": "WeChat으로 스캔",
+    "hint": "WeChat에서 스캔하거나 앱에서 QR 코드를 길게 누르세요.",
+    "store": "WeChat 스티커 스토어 열기",
+    "more": "다른 작품",
+    "sharePack": "공유"
   },
   "de": {
     "newTab": "Öffnet in neuem Tab",
@@ -211,7 +241,7 @@
     "share": "Link kopieren",
     "home": "BerryUIKI Creations",
     "characters": "Figuren",
-    "intro": "Entdecke BerryUIKI, DollarHua und den kleinen Geist als Sticker und triff deinen Pixelbegleiter für den Desktop.",
+    "intro": "Entdecke die Werke von BerryUIKI und DollarHua und deinen Pixelbegleiter für den Desktop.",
     "enter": "Werke entdecken",
     "back": "Hauptseite",
     "theme": "Design wechseln",
@@ -219,7 +249,13 @@
     "language": "Sprache",
     "dollarhua": "DollarHua",
     "bio": "Eine fröhliche Designerin mit weißen Katzenohren und einem Talent für Feng-Shui. „Klar geht das. Kostet aber extra!“",
-    "galleryHome": "Werke"
+    "galleryHome": "Werke",
+    "version": "Stickersprache",
+    "scan": "Mit WeChat scannen",
+    "hint": "In WeChat scannen oder den QR-Code dort gedrückt halten.",
+    "store": "WeChat-Sticker-Shop öffnen",
+    "more": "Weitere Werke",
+    "sharePack": "Set teilen"
   },
   "fr": {
     "newTab": "Ouvre un nouvel onglet",
@@ -248,7 +284,7 @@
     "share": "Copier le lien",
     "home": "BerryUIKI Creations",
     "characters": "Personnages",
-    "intro": "Retrouvez BerryUIKI, DollarHua et Petit fantôme en stickers et adoptez un compagnon pixelisé pour votre bureau.",
+    "intro": "Découvrez les créations de BerryUIKI et DollarHua et un compagnon pixelisé pour votre bureau.",
     "enter": "Voir les créations",
     "back": "Site principal",
     "theme": "Changer de thème",
@@ -256,6 +292,12 @@
     "language": "Langue",
     "dollarhua": "DollarHua",
     "bio": "Une designer aux oreilles de chat blanches avec un don pour le feng shui. « Bien sûr, mais il y aura un supplément ! »",
-    "galleryHome": "Créations"
+    "galleryHome": "Créations",
+    "version": "Langue des stickers",
+    "scan": "Scanner avec WeChat",
+    "hint": "Scannez le code ou maintenez le doigt dessus dans WeChat.",
+    "store": "Ouvrir la boutique WeChat",
+    "more": "Autres créations",
+    "sharePack": "Partager"
   }
 }

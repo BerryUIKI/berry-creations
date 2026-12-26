@@ -73,3 +73,30 @@ document.addEventListener('keydown', e => {
     menu.querySelector('summary').focus();
   }
 });
+
+const wechat = document.querySelector('[data-qr]');
+if (wechat && typeof HTMLDialogElement !== 'undefined') {
+  const modal = document.querySelector('.wx');
+  wechat.setAttribute('aria-haspopup', 'dialog');
+  wechat.removeAttribute('aria-description');
+  wechat.removeAttribute('title');
+  wechat.onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    modal.showModal();
+  };
+  modal.onclick = event => { if (event.target === modal) modal.close(); };
+}
+const share = document.querySelector('[data-native-share]');
+if (share && navigator.share) {
+  share.hidden = false;
+  share.onclick = async () => {
+    const url = location.origin + location.pathname;
+    try { await navigator.share({ title: document.title, url }); }
+    catch (err) { if (err.name !== 'AbortError') window.prompt(share.textContent, url); }
+  };
+}
+for (const tag of document.querySelectorAll('[data-launched]')) {
+  const age = Date.now() - Date.parse(tag.dataset.launched);
+  tag.hidden = !(age >= 0 && age < 14 * 86400000);
+}

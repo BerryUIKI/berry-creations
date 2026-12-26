@@ -25,7 +25,11 @@ class Gallery(unittest.TestCase):
                 self.assertIn(f'class="brand-section" href="/{code}/"', html)
                 if route in ("", "characters/"):
                     self.assertLess(html.index("figure huayuqi"), html.index("figure dollarhua"))
-                    self.assertLess(html.index("figure dollarhua"), html.index("figure spirit"))
+                    if route:
+                        self.assertLess(html.index("figure dollarhua"), html.index("figure spirit"))
+                    else:
+                        self.assertNotIn("figure spirit", html)
+                        self.assertNotIn("ghost-cover", html)
                 self.assertEqual(html.count("<h1>"), 1)
                 for other in build.COPY:
                     self.assertIn(f'href="/{other}/{route}"', html)
@@ -33,3 +37,16 @@ class Gallery(unittest.TestCase):
                     variant = {"zh": "ZH", "zh-hant": "ZH", "en": "EN"}.get(code, "NoText")
                     self.assertIn(f"_{variant}_by_BerryUIKI_bot", html)
                     self.assertIn("poster-dialog", html)
+
+    def test_variant_pages(self):
+        for lang in build.COPY:
+            for route in build.VERSIONS:
+                _, pack, variant, _ = route.split("/")
+                html = build.render(lang, route)
+                self.assertEqual(html, (build.OUT / lang / route / "index.html").read_text())
+                Links().feed(html)
+                suffix = {"zh":"ZH","en":"EN","plain":"NoText"}[variant]
+                self.assertIn(f"_{suffix}_by_BerryUIKI_bot", html)
+                self.assertEqual("data-qr" in html, pack == "daily" and variant == "zh")
+                self.assertIn('property="og:image"', html)
+                self.assertIn('data-share-album', html)
