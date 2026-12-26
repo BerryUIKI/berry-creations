@@ -63,3 +63,15 @@ dialog form{text-align:right;padding:6px}
 .profile{width:100%;align-self:center}
 @media(min-width:801px){.figures{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:800px){.figures{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.figure{flex-direction:column;gap:6px;font-size:14px;padding:12px 3px;overflow-wrap:anywhere}.face{width:72px;height:72px}.figure{display:flex;text-align:center}}
+.identity{display:flex;align-items:center;gap:12px;margin-right:auto;white-space:nowrap}
+.identity span{color:var(--soft);opacity:.65;font-size:23px}
+.brand-section{color:var(--accent);font:600 23px/1.2 Pixel,system-ui,sans-serif}
+:lang(zh) .brand-section{font-size:20px}
+@media(max-width:1050px){header{flex-wrap:wrap;gap:10px}nav{order:5;width:100%}}
+@media(max-width:600px){
+.identity{gap:6px}.identity span{font-size:17px}
+.brand-section,:lang(zh) .brand-section{font-size:16px}
+.brand{font-size:19px;gap:5px}
+header{gap:6px}header summary,#theme{padding:7px 8px}
+}
+@media(max-width:365px){.identity{gap:4px}.brand img{width:18px;height:18px}.brand{font-size:16px}.brand-section,:lang(zh) .brand-section{font-size:14px}header summary,#theme{padding:6px}}
