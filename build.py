@@ -1,0 +1,158 @@
+"""Build the seven localized gallery trees for GitHub Pages."""
+import json
+from html import escape as esc
+from pathlib import Path
+
+SITE = "https://creations.berryuiki.com"
+OUT = Path("docs")
+LANGS = json.loads(Path("locales.json").read_text())["locales"]
+COPY = json.loads(Path("copy.json").read_text())
+esc_attr = esc
+PET_REPO = "https://github.com/BerryUIKI/Huayuqi-Pet-Releases"
+ALBUMS = {
+    "daily": ("huayuqi", 24), "ghost": ("spirit", 24),
+    "code": ("huayuqi", 24), "ai": ("huayuqi", 24),
+    "office": ("huayuqi", 24), "debug": ("huayuqi", 12),
+}
+# Populate only with verified WeChat album URLs and matching QR artwork.
+WECHAT = {}
+GALLERY_ROUTES = ["", "pets/huayuqi/", "characters/huayuqi/", "characters/spirit/"]
+GALLERY_ROUTES.extend(f"stickers/{key}/" for key in ALBUMS)
+
+
+def album_art(key, locale):
+    if key not in ("office", "daily") or locale in ("zh", "zh-hant"):
+        return key
+    return key + ("-en" if locale == "en" else "-neutral")
+
+
+def render(locale, route):
+    g = {key: esc(value) for key, value in COPY[locale].items()}
+    root = f"/{locale}/"
+    pet = root + "pets/huayuqi/"
+    media = "/art/"
+    new_tab = f'target="_blank" rel="noopener" aria-description="{g["newTab"]}"'
+    title = g["title"]
+    content = ""
+    if route == "pets/huayuqi/":
+        title = g["huayuqi"] + " · Codex"
+        moves = "".join(f'<button type="button" data-move="{row}">{name}</button>'
+                        for row, name in zip((0, 1, 3, 4, 6, 7), g["moves"].split()))
+        content = f"""
+<div class="pet-stage">
+  <div><div class="pet-frame" role="img" aria-label="{title}"></div>
+    <div class="studio-tabs" id="pet-moves" hidden>{moves}</div></div>
+  <div><p class="section-kicker">Pets V2 · v1.0.1</p>
+    <a class="btn btn-primary" href="{PET_REPO}/releases/latest/download/huayuqi-desktop.zip">{g['download']} ↓</a>
+    <a class="album-link" href="{PET_REPO}" {new_tab}>GitHub ↗</a>
+    <p>{g['rights']}</p>
+  </div>
+</div>
+<h2>{g['install']}</h2>
+<ol class="pet-steps"><li>{g['copy']}
+  <p>macOS <code>~/.codex/pets/</code></p>
+  <p>Windows <code>%USERPROFILE%\\.codex\\pets\\</code></p>
+  <p>CODEX_HOME <code>$CODEX_HOME/pets/</code></p></li>
+  <li>{g['select']}</li></ol>
+<details><summary>Codex · {g['install']}</summary><p id="pet-prompt">{g['prompt']}</p>
+<button type="button" data-copy-prompt hidden>⧉ Codex</button></details>
+<a class="album-link" href="https://learn.chatgpt.com/docs/pets" {new_tab}>OpenAI · Pets ↗</a>"""
+    elif route.startswith("stickers/") and route != "stickers/":
+        key = route.split("/")[1]
+        character, count = ALBUMS[key]
+        title = g[key]
+        content = f"""<a class="album-link" href="{root}characters/{character}/">← {g[character]} · {count}</a>"""
+        if key in ("daily", "office"):
+            variant = {"zh": "ZH", "zh-hant": "ZH", "en": "EN"}.get(locale, "NoText")
+            # Published Telegram short names remain stable across display name changes.
+            slug = "PixelOffice" if key == "office" else ("BerryUIKIDaily" if variant == "ZH" else "HuayuqiDaily")
+            content += f'<a class="btn btn-primary" href="https://t.me/addstickers/{slug}_{variant}_by_BerryUIKI_bot" {new_tab}>Telegram ↗</a>'
+        if key in WECHAT:
+            link, qr = WECHAT[key]
+            content += f"""<a class="btn btn-primary" href="{esc_attr(link)}" {new_tab}>{g['wechat']}</a>
+<img width="180" src="{esc_attr(qr)}" alt="{g['wechat']}">"""
+        content += f"""
+<div class="poster-tools">
+  <button type="button" data-zoom hidden aria-haspopup="dialog">＋ {g['zoom']}</button>
+  <button type="button" data-share-album hidden>{g['share']}</button>
+</div>
+<dialog class="poster-dialog" aria-label="{title}">
+  <form method="dialog"><button autofocus>× {g['closePreview']}</button></form>
+  <div class="poster-scroll" tabindex="0"></div>
+</dialog>
+<img class="studio-poster" width="1080" height="{988 if count == 12 else 1745}" src="{media}{album_art(key, locale)}.jpg" alt="{title} · {count} {g['stickers']}">
+<p>© BerryUIKI</p>"""
+    else:
+        selected = route.split("/")[1] if route.startswith("characters/") and route != "characters/" else "all"
+        title = g[selected] if selected != "all" else g["stickers"]
+        filters = []
+        for name in ("all", "huayuqi", "spirit"):
+            href = root + "stickers/" if name == "all" else root + f"characters/{name}/"
+            current = ' aria-current="page"' if selected == name else ""
+            filters.append(f'<a href="{href}"{current}>{g[name]}</a>')
+        cards = []
+        for key, (character, count) in ALBUMS.items():
+            if selected not in ("all", character):
+                continue
+            cards.append(f"""<a href="{root}stickers/{key}/" {new_tab}>
+<img loading="lazy" width="1080" height="567" src="{media}{album_art(key, locale)}-cover.jpg" alt="">
+<strong>{g[key]} ↗</strong><small>{g[character]} · {count}</small></a>""")
+        content = f'<div class="studio-tabs">{"".join(filters)}</div><div class="studio-grid">{"".join(cards)}</div>'
+
+        if route in ("", "characters/"):
+            title = g["home"] if not route else g["characters"]
+            figures = "".join(f'<a class="figure {name}" href="{root}characters/{name}/"><span class="face"></span>{g[name]} →</a>' for name in ("huayuqi","spirit"))
+            content = f'<div class="figures">{figures}</div>' + f'<h2>{g["stickers"]} <a href="{root}stickers/">{g["all"]} →</a></h2><div class="studio-grid">{"".join(cards)}</div>'
+    if not route:
+        heading = f"""<section class="hero">
+<div><b class="eyebrow">♥ BERRYUIKI / 01</b><h1>{title}</h1><p>{g['intro']}</p>
+<a class="btn" href="{root}stickers/">{g['stickers']} →</a>
+<a class="second" href="{pet}">{g['pets']} →</a></div>
+<a class="world" href="{pet}" aria-label="{g['pets']}"><span class="pet-frame"></span></a></section>"""
+    else:
+        heading = f'<h1>{title}</h1>'
+    options = "".join(f'<a lang="{l["htmlLang"]}" href="/{l["code"]}/{route}">{l["label"]}</a>' for l in LANGS)
+    alternate = "".join(f'<link rel="alternate" hreflang="{l["hreflang"]}" href="{SITE}/{l["code"]}/{route}">' for l in LANGS)
+    loc = next(l for l in LANGS if l["code"] == locale)
+    nav = ""
+    for section, label in (("characters/", "characters"),("stickers/", "stickers"),("pets/huayuqi/", "pets")):
+        current = ' aria-current="page"' if route.startswith(section) else ""
+        nav += f'<a href="{root}{section}"{current}>{g[label]}</a>'
+    return f"""<!doctype html>
+<html lang="{loc['htmlLang']}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} · BerryUIKI</title><meta name="description" content="{title} · {g['intro']}">
+<link rel="canonical" href="{SITE}{root}{route}">{alternate}
+<link rel="alternate" hreflang="x-default" href="{SITE}/en/{route}">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css">
+<script>try{{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}}catch{{}}</script>
+<script defer src="/gallery.js"></script></head>
+<body><header><a class="brand" href="{root}"><img src="/favicon.svg" alt="" width="32" height="32">BerryUIKI</a>
+<nav>{nav}</nav><details class="langs"><summary aria-label="{g['language']}">{loc['short']} ▾</summary><div>{options}</div></details>
+<button id="theme" aria-label="{g['theme']}">◐</button></header>
+<main>{heading}{content}</main>
+<footer>© BerryUIKI <a href="https://berryuiki.com/{locale}/" {new_tab}>{g['back']} ↗</a>
+<a href="https://github.com/BerryUIKI/berry-creations" {new_tab}>GitHub ↗</a></footer></body></html>"""
+
+
+def build():
+    paths = []
+    for route in GALLERY_ROUTES + ["characters/", "stickers/"]:
+        for code in COPY:
+            path = OUT / code / route
+            path.mkdir(parents=True, exist_ok=True)
+            (path / "index.html").write_text(render(code, route))
+            paths.append(f"{SITE}/{code}/{route}")
+    items = "".join(f"<url><loc>{url}</loc></url>" for url in paths)
+    (OUT / "sitemap.xml").write_text(f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{items}</urlset>')
+    (OUT / "index.html").write_text("""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>BerryUIKI Creations</title>
+<script>
+let lang = navigator.language.toLowerCase();
+if (/^zh-(tw|hk|mo|hant)/.test(lang)) lang='zh-hant'; else lang=lang.split('-')[0];
+try {lang=localStorage.getItem('lang')||lang} catch {}
+location.replace('/'+(['zh','zh-hant','en','ja','ko','fr','de'].includes(lang)?lang:'en')+'/'+location.search+location.hash);
+</script>""" + ' · '.join(f'<a href="/{l["code"]}/">{l["label"]}</a>' for l in LANGS) + '</html>')
+
+
+if __name__ == "__main__":
+    build()
