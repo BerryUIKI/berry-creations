@@ -58,3 +58,8 @@ dialog form{text-align:right;padding:6px}
 @media(max-width:900px){.hero,.pet-stage{grid-template-columns:1fr}.studio-grid{grid-template-columns:1fr 1fr}header{flex-wrap:wrap;gap:10px}nav{order:5;width:100%;gap:14px;flex-wrap:wrap}.world{min-height:270px;background-position:center 58%}.figure{padding:10px;gap:10px}}
 @media(max-width:600px){.studio-grid{grid-template-columns:1fr}.figures{gap:12px}.figure{font-size:15px;flex-direction:column;text-align:center}.brand{font-size:21px}.brand img{width:24px;height:24px}summary,button,.second,.btn,.studio-tabs a{padding:9px 11px;font-size:14px}nav{font-size:14px}.world{min-height:238px}.hero{margin-top:20px}.hero>div{padding:21px}.hero h1{font-size:34px}.hero p{font-size:15px}footer{font-size:13px;gap:10px}}
 @media(min-width:601px){.world .pet-frame{transform:translateY(18px)}}
+.figure.dollarhua{background:#fff0c6;color:#623040}
+.dollarhua .face{background-image:url(/art/dollarhua.jpg);background-size:305px auto;background-position:11% 39%}
+.profile{width:100%;align-self:center}
+@media(min-width:801px){.figures{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){.figures{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.figure{flex-direction:column;gap:6px;font-size:14px;padding:12px 3px;overflow-wrap:anywhere}.face{width:72px;height:72px}.figure{display:flex;text-align:center}}

@@ -10,13 +10,13 @@ COPY = json.loads(Path("copy.json").read_text())
 esc_attr = esc
 PET_REPO = "https://github.com/BerryUIKI/Huayuqi-Pet-Releases"
 ALBUMS = {
-    "daily": ("huayuqi", 24), "ghost": ("spirit", 24),
+    "daily": ("huayuqi", 24), "office": ("huayuqi", 24),
     "code": ("huayuqi", 24), "ai": ("huayuqi", 24),
-    "office": ("huayuqi", 24), "debug": ("huayuqi", 12),
+    "ghost": ("spirit", 24), "debug": ("huayuqi", 12),
 }
 # Populate only with verified WeChat album URLs and matching QR artwork.
 WECHAT = {}
-GALLERY_ROUTES = ["", "pets/huayuqi/", "characters/huayuqi/", "characters/spirit/"]
+GALLERY_ROUTES = ["", "pets/huayuqi/", "characters/huayuqi/", "characters/dollarhua/", "characters/spirit/"]
 GALLERY_ROUTES.extend(f"stickers/{key}/" for key in ALBUMS)
 
 
@@ -57,6 +57,10 @@ def render(locale, route):
 <details><summary>Codex · {g['install']}</summary><p id="pet-prompt">{g['prompt']}</p>
 <button type="button" data-copy-prompt hidden>⧉ Codex</button></details>
 <a class="album-link" href="https://learn.chatgpt.com/docs/pets" {new_tab}>OpenAI · Pets ↗</a>"""
+    elif route == "characters/dollarhua/":
+        title = g["dollarhua"]
+        content = f"""<section class="pet-stage"><img class="profile" src="/art/dollarhua.jpg" alt="DollarHua">
+<div><p>{g['bio']}</p><a class="btn" href="{root}characters/">← {g['characters']}</a></div></section>"""
     elif route.startswith("stickers/") and route != "stickers/":
         key = route.split("/")[1]
         character, count = ALBUMS[key]
@@ -101,7 +105,7 @@ def render(locale, route):
 
         if route in ("", "characters/"):
             title = g["home"] if not route else g["characters"]
-            figures = "".join(f'<a class="figure {name}" href="{root}characters/{name}/"><span class="face"></span>{g[name]} →</a>' for name in ("huayuqi","spirit"))
+            figures = "".join(f'<a class="figure {name}" href="{root}characters/{name}/"><span class="face"></span>{g[name]} →</a>' for name in ("huayuqi","dollarhua","spirit"))
             content = f'<div class="figures">{figures}</div>' + f'<h2>{g["stickers"]} <a href="{root}stickers/">{g["all"]} →</a></h2><div class="studio-grid">{"".join(cards)}</div>'
     if not route:
         heading = f"""<section class="hero">
