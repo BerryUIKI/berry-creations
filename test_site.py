@@ -34,7 +34,7 @@ class Gallery(unittest.TestCase):
                 for other in build.COPY:
                     self.assertIn(f'href="/{other}/{route}"', html)
                 if route in [f"stickers/{k}/" for k in build.MULTILINGUAL]:
-                    self.assertEqual("install wechat" in html, code in ("zh","zh-hant"))
+                    self.assertEqual(html.count('class="install '), 2)
                 if route == "stickers/mood/":
                     self.assertIn("BerryUIKIMoodAlbum_NoText_by_BerryUIKI_bot", html)
                     self.assertNotIn("versions", html)
@@ -53,7 +53,11 @@ class Gallery(unittest.TestCase):
                 legacy = variant == "wechat" and pack == "ai"
                 self.assertEqual(html.count(build.COPY[lang]["legacyPreview"]), 2 if legacy else 0)
                 self.assertEqual("/art/ai-v1.jpg" in html, legacy)
-                self.assertIn('class="qr"', html)
+                self.assertEqual(html.count('class="qr"'), 2)
+                self.assertEqual(html.count('class="actions"'), 1)
+                self.assertEqual(html.count(build.COPY[lang]["price"]), int(pack == "code"))
+                self.assertNotIn('class="note"', html)
+                self.assertNotIn('class="studio-tabs platforms"', html)
                 self.assertIn('class="studio-grid related"', html)
                 self.assertNotIn(f'href="/{lang}/stickers/{pack}/" target=', html.split('class="studio-grid related"')[1])
                 self.assertEqual(html.count('class="outgoing"'), 3)
@@ -63,7 +67,7 @@ class Gallery(unittest.TestCase):
                 self.assertIn("微信" if lang.startswith("zh") else "WeChat", html)
                 if variant == "wechat":
                     self.assertIn("install wechat", html)
-                    self.assertNotIn("t.me/addstickers", html)
+                    self.assertIn("t.me/addstickers", html)
                     self.assertIn(f"/art/{pack}-wechat.png", html)
                     if pack in ("daily", "code", "office"):
                         self.assertIn(f"/art/{pack}-wx.jpg", html)
@@ -71,7 +75,7 @@ class Gallery(unittest.TestCase):
                 else:
                     suffix = {"zh":"ZH","en":"EN","plain":"NoText"}[variant]
                     self.assertIn(f"_{suffix}_by_BerryUIKI_bot", html)
-                    self.assertNotIn("install wechat", html)
+                    self.assertIn("install wechat", html)
                     art = pack + {"zh":"", "en":"-en", "plain":"-neutral"}[variant]
                     self.assertIn(f"/art/{art}-telegram.png", html)
                 self.assertIn('property="og:image"', html)

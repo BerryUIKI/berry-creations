@@ -45,7 +45,8 @@
     "note": "小字是使用示例，表情本身没有文字。",
     "captioned": "中文配字",
     "price": "10 微信豆",
-    "legacyPreview": "这里展示的是 AI v1 旧版无字原稿。微信上架版有配字，具体画面请以微信商店为准。"
+    "legacyPreview": "这里展示的是 AI v1 旧版无字原稿。微信上架版有配字，具体画面请以微信商店为准。",
+    "preview": "预览"
   },
   "zh-hant": {
     "newTab": "在新分頁開啟",
@@ -93,7 +94,8 @@
     "note": "小字是使用範例，表情本身沒有文字。",
     "captioned": "中文配字",
     "price": "10 微信豆",
-    "legacyPreview": "這裡展示的是 AI v1 舊版無字原稿。微信上架版有配字，實際畫面請以微信商店為準。"
+    "legacyPreview": "這裡展示的是 AI v1 舊版無字原稿。微信上架版有配字，實際畫面請以微信商店為準。",
+    "preview": "預覽"
   },
   "en": {
     "newTab": "Opens in a new tab",
@@ -141,7 +143,8 @@
     "note": "The notes are examples. The stickers have no captions.",
     "captioned": "Chinese captions",
     "price": "10 WeChat Beans",
-    "legacyPreview": "This preview shows the original AI v1 artwork without text. The WeChat edition has captions. See WeChat for the current artwork."
+    "legacyPreview": "This preview shows the original AI v1 artwork without text. The WeChat edition has captions. See WeChat for the current artwork.",
+    "preview": "Preview"
   },
   "ja": {
     "newTab": "新しいタブで開く",
@@ -189,7 +192,8 @@
     "note": "小さな文字は使用例です。スタンプに文字は入りません。",
     "captioned": "中国語の文字入り",
     "price": "10 微信豆",
-    "legacyPreview": "こちらは文字のない旧版 AI v1 の原画です。WeChat 配信版は文字入りです。最新の絵柄は WeChat でご確認ください。"
+    "legacyPreview": "こちらは文字のない旧版 AI v1 の原画です。WeChat 配信版は文字入りです。最新の絵柄は WeChat でご確認ください。",
+    "preview": "プレビュー"
   },
   "ko": {
     "newTab": "새 탭에서 열기",
@@ -237,7 +241,8 @@
     "note": "작은 글씨는 사용 예시예요. 스티커에는 글자가 없어요.",
     "captioned": "중국어 자막",
     "price": "10 微信豆",
-    "legacyPreview": "미리보기는 글자가 없는 AI v1 초기 원화입니다. 위챗 버전에는 글자가 있습니다. 실제 그림은 위챗에서 확인하세요."
+    "legacyPreview": "미리보기는 글자가 없는 AI v1 초기 원화입니다. 위챗 버전에는 글자가 있습니다. 실제 그림은 위챗에서 확인하세요.",
+    "preview": "미리보기"
   },
   "de": {
     "newTab": "Öffnet in neuem Tab",
@@ -285,7 +290,8 @@
     "note": "Die Hinweise sind Beispiele. Die Sticker selbst enthalten keinen Text.",
     "captioned": "Chinesischer Text",
     "price": "10 微信豆",
-    "legacyPreview": "Die Vorschau zeigt die frühe Fassung AI v1 ohne Text. Die WeChat-Version enthält Text. Die aktuellen Motive findest du in WeChat."
+    "legacyPreview": "Die Vorschau zeigt die frühe Fassung AI v1 ohne Text. Die WeChat-Version enthält Text. Die aktuellen Motive findest du in WeChat.",
+    "preview": "Vorschau"
   },
   "fr": {
     "newTab": "Ouvre un nouvel onglet",
@@ -333,6 +339,7 @@
     "note": "Les légendes donnent des exemples. Les stickers sont sans texte.",
     "captioned": "Texte chinois",
     "price": "10 微信豆",
-    "legacyPreview": "Cet aperçu montre les dessins sans texte de la première version AI v1. La version WeChat contient du texte. Consultez WeChat pour voir les dessins actuels."
+    "legacyPreview": "Cet aperçu montre les dessins sans texte de la première version AI v1. La version WeChat contient du texte. Consultez WeChat pour voir les dessins actuels.",
+    "preview": "Aperçu"
   }
 }

@@ -77,6 +77,8 @@ document.addEventListener('keydown', e => {
 const share = document.querySelector('[data-native-share]');
 if (share && navigator.share) {
   share.hidden = false;
+  const copyLink = document.querySelector('[data-share-album]');
+  if (copyLink) copyLink.hidden = true;
   share.onclick = async () => {
     const url = location.origin + location.pathname;
     try { await navigator.share({ title: document.title, url }); }
@@ -89,8 +91,8 @@ for (const tag of document.querySelectorAll('[data-launched]')) {
 }
 
 // Preserve the native link and details controls on touch screens and without JS.
-const install = document.querySelector('.install');
-if (install) {
+let activeQR;
+for (const install of document.querySelectorAll('.install')) {
   const qr = install.querySelector('.qr');
   const trigger = qr.querySelector('summary');
   let timer;
@@ -101,6 +103,8 @@ if (install) {
     qr.open = false;
   }
   function positionQR() {
+    if (activeQR && activeQR !== closeQR) activeQR();
+    activeQR = closeQR;
     const rect = install.getBoundingClientRect();
     const below = innerHeight - rect.bottom;
     const above = rect.top > below;
