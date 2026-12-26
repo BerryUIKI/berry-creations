@@ -21,6 +21,9 @@ class Gallery(unittest.TestCase):
                 html = build.render(code, route)
                 self.assertEqual(html, (build.OUT / code / route / 'index.html').read_text())
                 Links().feed(html)
+                if route in ("", "characters/"):
+                    self.assertLess(html.index("figure huayuqi"), html.index("figure dollarhua"))
+                    self.assertLess(html.index("figure dollarhua"), html.index("figure spirit"))
                 self.assertEqual(html.count("<h1>"), 1)
                 for other in build.COPY:
                     self.assertIn(f'href="/{other}/{route}"', html)

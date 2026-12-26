@@ -26,12 +26,14 @@
     "share": "复制链接",
     "home": "花雨琦创作展厅",
     "characters": "角色",
-    "intro": "花雨琦和小幽灵，把日常心情画成表情，陪你聊天和工作。",
+    "intro": "花雨琦、花有财和小幽灵，把日常心情画成表情，陪你聊天和工作。",
     "enter": "进入创作展厅",
     "back": "返回主站",
     "theme": "切换主题",
     "neutral": "无字版",
-    "language": "语言"
+    "language": "语言",
+    "dollarhua": "花有财",
+    "bio": "白发猫耳的设计师，喜欢招财，还藏着一点风水天赋。口头禅是「包能做的，但要加钱」。"
   },
   "zh-hant": {
     "newTab": "在新分頁開啟",
@@ -60,12 +62,14 @@
     "share": "複製連結",
     "home": "花雨琦創作展廳",
     "characters": "角色",
-    "intro": "花雨琦和小幽靈，把日常心情畫成貼圖，陪你聊天和工作。",
+    "intro": "花雨琦、花有財和小幽靈，把日常心情畫成貼圖，陪你聊天和工作。",
     "enter": "進入創作展廳",
     "back": "返回主站",
     "theme": "切換主題",
     "neutral": "無字版",
-    "language": "語言"
+    "language": "語言",
+    "dollarhua": "花有財",
+    "bio": "白髮貓耳的設計師，喜歡招財，還藏著一點風水天賦。口頭禪是「包能做的，但要加錢」。"
   },
   "en": {
     "newTab": "Opens in a new tab",
@@ -94,12 +98,14 @@
     "share": "Copy link",
     "home": "BerryUIKI Creations",
     "characters": "Characters",
-    "intro": "Meet BerryUIKI and Little Ghost in sticker packs and a pixel companion for your desktop.",
+    "intro": "Meet BerryUIKI, DollarHua and Little Ghost in sticker packs and a pixel companion for your desktop.",
     "enter": "Explore creations",
     "back": "Main site",
     "theme": "Switch theme",
     "neutral": "No text",
-    "language": "Language"
+    "language": "Language",
+    "dollarhua": "DollarHua",
+    "bio": "A cheerful designer with white cat ears and a knack for feng shui. “Sure, I can do it. That’ll cost extra!”"
   },
   "ja": {
     "newTab": "新しいタブで開く",
@@ -128,12 +134,14 @@
     "share": "リンクをコピー",
     "home": "BerryUIKI Creations",
     "characters": "キャラクター",
-    "intro": "BerryUIKI と小さなおばけの日常を、スタンプとデスクトップペットで。",
+    "intro": "BerryUIKI、DollarHua と小さなおばけの日常を、スタンプとデスクトップペットで。",
     "enter": "作品を見る",
     "back": "メインサイト",
     "theme": "テーマ切替",
     "neutral": "文字なし",
-    "language": "言語"
+    "language": "言語",
+    "dollarhua": "DollarHua",
+    "bio": "白い猫耳がチャームポイントのデザイナー。実は風水も得意。「もちろんできるよ。追加料金でね！」"
   },
   "ko": {
     "newTab": "새 탭에서 열기",
@@ -162,12 +170,14 @@
     "share": "링크 복사",
     "home": "BerryUIKI Creations",
     "characters": "캐릭터",
-    "intro": "스티커와 데스크톱 펫으로 만나는 화위치와 꼬마 유령의 일상.",
+    "intro": "스티커와 데스크톱 펫으로 만나는 화위치, DollarHua와 꼬마 유령의 일상.",
     "enter": "작품 보기",
     "back": "메인 사이트",
     "theme": "테마 전환",
     "neutral": "글자 없음",
-    "language": "언어"
+    "language": "언어",
+    "dollarhua": "DollarHua",
+    "bio": "하얀 고양이 귀를 가진 디자이너. 풍수에도 소질이 있어요. “물론 할 수 있죠. 추가 요금이 있어요!”"
   },
   "de": {
     "newTab": "Öffnet in neuem Tab",
@@ -196,12 +206,14 @@
     "share": "Link kopieren",
     "home": "BerryUIKI Creations",
     "characters": "Figuren",
-    "intro": "Entdecke BerryUIKI und den kleinen Geist als Sticker und triff deinen Pixelbegleiter für den Desktop.",
+    "intro": "Entdecke BerryUIKI, DollarHua und den kleinen Geist als Sticker und triff deinen Pixelbegleiter für den Desktop.",
     "enter": "Werke entdecken",
     "back": "Hauptseite",
     "theme": "Design wechseln",
     "neutral": "Ohne Text",
-    "language": "Sprache"
+    "language": "Sprache",
+    "dollarhua": "DollarHua",
+    "bio": "Eine fröhliche Designerin mit weißen Katzenohren und einem Talent für Feng-Shui. „Klar geht das. Kostet aber extra!“"
   },
   "fr": {
     "newTab": "Ouvre un nouvel onglet",
@@ -230,11 +242,13 @@
     "share": "Copier le lien",
     "home": "BerryUIKI Creations",
     "characters": "Personnages",
-    "intro": "Retrouvez BerryUIKI et Petit fantôme en stickers et adoptez un compagnon pixelisé pour votre bureau.",
+    "intro": "Retrouvez BerryUIKI, DollarHua et Petit fantôme en stickers et adoptez un compagnon pixelisé pour votre bureau.",
     "enter": "Voir les créations",
     "back": "Site principal",
     "theme": "Changer de thème",
     "neutral": "Sans texte",
-    "language": "Langue"
+    "language": "Langue",
+    "dollarhua": "DollarHua",
+    "bio": "Une designer aux oreilles de chat blanches avec un don pour le feng shui. « Bien sûr, mais il y aura un supplément ! »"
   }
 }
