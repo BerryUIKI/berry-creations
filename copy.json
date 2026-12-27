@@ -63,7 +63,8 @@
     "clock": "互动锁屏",
     "lock": "普通锁屏",
     "app": "App 主屏",
-    "phoneIntro": "三个主题，九张预览。互动锁屏为系统时钟留出位置，主屏保留简洁背景。"
+    "phoneIntro": "三个主题，九张预览。互动锁屏为系统时钟留出位置，主屏保留简洁背景。",
+    "emotions": "花雨琦有点情绪"
   },
   "zh-hant": {
     "newTab": "在新分頁開啟",
@@ -129,7 +130,8 @@
     "clock": "互動鎖定畫面",
     "lock": "一般鎖定畫面",
     "app": "主畫面",
-    "phoneIntro": "三個主題，九張預覽。互動鎖定畫面為時鐘留出空間，主畫面保留簡潔背景。"
+    "phoneIntro": "三個主題，九張預覽。互動鎖定畫面為時鐘留出空間，主畫面保留簡潔背景。",
+    "emotions": "花雨琦有點情緒"
   },
   "en": {
     "newTab": "Opens in a new tab",
@@ -195,7 +197,8 @@
     "clock": "Clock lock screen",
     "lock": "Lock screen",
     "app": "Home screen",
-    "phoneIntro": "Nine previews across three themes. Pair a pose that frames the clock with a quiet background for your apps."
+    "phoneIntro": "Nine previews across three themes. Pair a pose that frames the clock with a quiet background for your apps.",
+    "emotions": "All the Feels"
   },
   "ja": {
     "newTab": "新しいタブで開く",
@@ -261,7 +264,8 @@
     "clock": "時計に合わせる壁紙",
     "lock": "ロック画面",
     "app": "ホーム画面",
-    "phoneIntro": "3つのテーマで全9枚。時計に合わせたポーズと、アイコンが映えるシンプルな背景を楽しめます。"
+    "phoneIntro": "3つのテーマで全9枚。時計に合わせたポーズと、アイコンが映えるシンプルな背景を楽しめます。",
+    "emotions": "ちょっとご機嫌ななめ"
   },
   "ko": {
     "newTab": "새 탭에서 열기",
@@ -327,7 +331,8 @@
     "clock": "시계 맞춤 잠금 화면",
     "lock": "잠금 화면",
     "app": "홈 화면",
-    "phoneIntro": "세 가지 테마의 미리보기 9장. 시계에 맞춘 포즈와 앱 아이콘이 잘 보이는 배경을 담았어요."
+    "phoneIntro": "세 가지 테마의 미리보기 9장. 시계에 맞춘 포즈와 앱 아이콘이 잘 보이는 배경을 담았어요.",
+    "emotions": "오늘 기분은 이래"
   },
   "de": {
     "newTab": "Öffnet in neuem Tab",
@@ -393,7 +398,8 @@
     "clock": "Motiv für die Uhr",
     "lock": "Sperrbildschirm",
     "app": "Home-Bildschirm",
-    "phoneIntro": "Drei Themen mit je drei Vorschauen. Die Posen rahmen die Uhr ein. Ruhige Hintergründe lassen Platz für Apps."
+    "phoneIntro": "Drei Themen mit je drei Vorschauen. Die Posen rahmen die Uhr ein. Ruhige Hintergründe lassen Platz für Apps.",
+    "emotions": "Gefühlschaos"
   },
   "fr": {
     "newTab": "Ouvre un nouvel onglet",
@@ -459,6 +465,7 @@
     "clock": "Écran avec horloge",
     "lock": "Écran verrouillé",
     "app": "Écran d’accueil",
-    "phoneIntro": "Neuf aperçus, trois thèmes. Les poses encadrent l’horloge et les fonds épurés laissent de la place aux applications."
+    "phoneIntro": "Neuf aperçus, trois thèmes. Les poses encadrent l’horloge et les fonds épurés laissent de la place aux applications.",
+    "emotions": "Dans tous mes états"
   }
 }

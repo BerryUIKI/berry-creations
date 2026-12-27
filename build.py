@@ -10,6 +10,7 @@ COPY = json.loads(Path("copy.json").read_text())
 esc_attr = esc
 PET_REPO = "https://github.com/BerryUIKI/Huayuqi-Pet-Releases"
 ALBUMS = {
+    "emotions": ("huayuqi", 24),
     "love": ("huayuqi", 24),
     "nowork": ("huayuqi", 24), "spring2027": ("huayuqi", 6),
     "mood": ("huayuqi", 24),
@@ -24,7 +25,8 @@ WECHAT.update(code="https://w.url.cn/s/ABlAQ8I", office="https://w.url.cn/s/AuuG
 STORIES = json.loads(Path("stories.json").read_text())
 PLAIN_ONLY = {"love": "BerryUIKILoveDiary", "mood": "BerryUIKIMoodAlbum", "nowork": "BerryUIKINoWork",
               "spring2027": "BerryUIKISpring2027"}
-REPLIES = {"love": (3, 14, 20), "nowork": (1, 9, 21), "spring2027": (2, 4, 6),
+REPLIES = {"emotions": (6, 11, 19),
+           "love": (3, 14, 20), "nowork": (1, 9, 21), "spring2027": (2, 4, 6),
            "daily": (17, 19, 24), "office": (3, 18, 22), "code": (2, 5, 22),
            "ai": (7, 16, 24), "mood": (3, 23, 24), "ghost": (1, 14, 12)}
 MULTILINGUAL = {"daily": "HuayuqiDaily", "office": "PixelOffice", "code": "BerryUIKICodeMode", "ai": "BerryUIKIAILab"}
@@ -51,7 +53,7 @@ def album_art(key, locale):
 def badge(key):
     # Actual gallery launch dates, in UTC. The browser expires labels without a rebuild.
     launched = dict.fromkeys(MULTILINGUAL, "2026-12-26")
-    launched.update(mood="2026-12-26", nowork="2026-12-26", spring2027="2026-12-26", love="2026-12-27")
+    launched.update(mood="2026-12-26", nowork="2026-12-26", spring2027="2026-12-26", love="2026-12-27", emotions="2026-12-27")
     return f'<span class="fresh" hidden data-launched="{launched[key]}">NEW</span>' if key in launched else ""
 
 
