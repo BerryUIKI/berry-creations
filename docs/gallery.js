@@ -136,16 +136,19 @@ for (const install of document.querySelectorAll('.install')) {
   window.addEventListener('resize', () => { if (qr.open) positionQR(); });
 }
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let nextMessage = 0;
   const messages = new IntersectionObserver(entries => {
-    let order = 0;
+    const now = performance.now();
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
-      entry.target.style.setProperty('--delay', (order++ * 480) + 'ms');
+      nextMessage = Math.max(now, nextMessage);
+      entry.target.style.setProperty('--delay', (nextMessage - now) + 'ms');
+      nextMessage += 260;
       entry.target.classList.add('sent');
       messages.unobserve(entry.target);
     }
   }, {rootMargin: '0px 0px 0px 0px'});
-  document.querySelectorAll('.chats figure').forEach(row => messages.observe(row));
+  document.querySelectorAll('.chats .message').forEach(row => messages.observe(row));
 }
 
 const wallView = document.querySelector('.wall-view');

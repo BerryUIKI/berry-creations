@@ -85,7 +85,7 @@ body:has(.actions){padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 .poster-tools button{font-size:13px}
 }
 .story{max-width:46em;color:var(--soft);font-size:clamp(17px,2vw,20px);line-height:1.8;margin:22px 0}
-.note,figcaption{color:var(--soft);font-size:14px}
+
 .actions{margin-top:12px}
 .install>a,.qr summary{touch-action:manipulation}
 main h1{overflow-wrap:anywhere}
@@ -109,17 +109,20 @@ main h1{overflow-wrap:anywhere}
 .qr{display:none}
 }
 .chats{width:min(100%,700px);margin:32px auto 54px}
-.chats figure{margin:0 0 36px;display:flex;flex-direction:column;align-items:end;gap:10px}
-.incoming{align-self:start;margin:0;background:var(--purple);font-size:clamp(16px,2vw,19px);border:1.5px solid var(--line);border-radius:4px 20px 20px;padding:12px 20px;box-shadow:2px 3px var(--line);max-width:84%}
-.reply{display:block;width:clamp(120px,23vw,158px);aspect-ratio:1;background-size:300% auto}
-.reply.mood{border-radius:20px}
-.chats figcaption{font-size:14px;text-align:center;width:clamp(120px,23vw,158px)}
+.message{display:flex;margin-top:18px}
+.message.right{justify-content:flex-end}
+.message.left+.left,.message.right+.right{margin-top:9px}
+.message p{margin:0;background:var(--purple);font-size:clamp(16px,2vw,18px);border:1.5px solid var(--line);border-radius:4px 20px 20px;padding:11px 17px;box-shadow:2px 3px var(--line);max-width:78%;overflow-wrap:anywhere}
+.message.right p{background:var(--pink);border-radius:20px 4px 20px 20px}
+.reply{display:block;width:clamp(116px,21vw,148px);aspect-ratio:1;background-size:300% auto}
+.reply.mood{border-radius:18px}
 @media(prefers-reduced-motion:no-preference){
-.chats .sent .incoming{animation:receive .32s var(--delay) ease-out both}
-.chats .sent .outgoing{animation:send .48s calc(var(--delay) + .38s) cubic-bezier(.2,.85,.28,1.25) both}
-.chats .sent figcaption{animation:receive .25s calc(var(--delay) + .74s) ease-out both}
+.message.sent p{animation:receive .3s var(--delay) ease-out both}
+.message.sent .reply{animation:send .38s var(--delay) cubic-bezier(.2,.85,.28,1.2) both}
+.message.left{--offset:-10px}
+.message.right{--offset:10px}
 @keyframes receive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@keyframes send{from{opacity:0;transform:translate(10px,22px) scale(.76) rotate(5deg)}to{opacity:1;transform:none}}
+@keyframes send{from{opacity:0;transform:translate(var(--offset),18px) scale(.76) rotate(5deg)}to{opacity:1;transform:none}}
 }
 #preview{scroll-margin-top:16px}
 .versions{margin-top:22px;width:fit-content;max-width:100%;font-size:14px;color:var(--soft)}

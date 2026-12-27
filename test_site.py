@@ -52,7 +52,7 @@ class Gallery(unittest.TestCase):
                     self.assertIn("BerryUIKIMoodAlbum_NoText_by_BerryUIKI_bot", html)
                     self.assertNotIn("versions", html)
                 if route.startswith("stickers/") and route != "stickers/":
-                    self.assertEqual(html.count("<figcaption>"), 3)
+                    self.assertNotIn("<figcaption>", html)
                     self.assertIn('class="story"', html)
                 self.assertNotIn("/stickers/debug/", html)
 
@@ -73,7 +73,7 @@ class Gallery(unittest.TestCase):
                 self.assertNotIn('class="studio-tabs platforms"', html)
                 self.assertIn('class="studio-grid related"', html)
                 self.assertNotIn(f'href="/{lang}/stickers/{pack}/" target=', html.split('class="studio-grid related"')[1])
-                self.assertEqual(html.count('class="outgoing"'), 3)
+                self.assertEqual(html.count('class="reply '), 3)
                 sheet = pack + {"wechat":"-wx","zh":"","en":"-en","plain":"-neutral"}[variant]
                 self.assertTrue((build.OUT / "art" / f"chat-{sheet}.webp").is_file())
                 self.assertIn(f"/art/chat-{sheet}.webp", html)
@@ -93,3 +93,13 @@ class Gallery(unittest.TestCase):
                     self.assertIn(f"/art/{art}-telegram.png", html)
                 self.assertIn('property="og:image"', html)
                 self.assertIn('data-share-album', html)
+
+    def test_conversations(self):
+        for lang in build.COPY:
+            for key in build.ALBUMS:
+                messages = build.STORIES[lang][key]["messages"]
+                for side in ("left", "right"):
+                    turns = [m for m in messages if m["side"] == side]
+                    self.assertTrue(any(m.get("text") for m in turns))
+                    self.assertTrue(any(m.get("alt") for m in turns))
+                self.assertEqual(sorted(m["sticker"] for m in messages if "sticker" in m), [0, 1, 2])
