@@ -193,11 +193,15 @@ def render(locale, route):
         content += f'<h2>{g["chats"]}</h2><div class="chats">'
         if legacy:
             content += f'<small>AI v1 · {g["neutral"]}</small>'
-        for i, (question, answer) in enumerate(entry["chats"]):
-            content += f"""<figure><p class="incoming">{esc(question)}</p>
-<div class="outgoing"><span class="reply {key}" aria-hidden="true"
- style="background-image:url(/art/chat-{sheet}.webp);background-position:{i*50}% 0"></span></div>
-<figcaption>{esc(answer)}</figcaption></figure>"""
+        for message in entry["messages"]:
+            side = message["side"]
+            if "text" in message:
+                body = f'<p>{esc(message["text"])}</p>'
+            else:
+                position = message["sticker"] * 50
+                body = (f'<span class="reply {key}" role="img" aria-label="{esc(message["alt"])}" '
+                        f'style="background-image:url(/art/chat-{sheet}.webp);background-position:{position}% 0"></span>')
+            content += f'<div class="message {side}">{body}</div>'
         content += '</div>'
         related = [k for k, (who, _) in ALBUMS.items() if who == character and k != key][:3]
         if related:
@@ -253,9 +257,9 @@ def render(locale, route):
 <title>{title if not route else title + ' · BerryUIKI'}</title><meta name="description" content="{title} · {g['intro']}">
 {social}<link rel="canonical" href="{SITE}{root}{route}">{alternate}
 <link rel="alternate" hreflang="x-default" href="{SITE}/en/{route}">
-<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css?v=walls1">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css?v=dialogue1">
 <script>try{{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}}catch{{}}</script>
-<script defer src="/gallery.js?v=walls1"></script></head>
+<script defer src="/gallery.js?v=dialogue1"></script></head>
 <body><header><div class="identity"><a class="brand" href="https://berryuiki.com/{locale}/" title="{g['back']}" aria-label="BerryUIKI · {g['back']}"><img src="/favicon.svg" alt="" width="32" height="32">BerryUIKI</a>
 <span aria-hidden="true">/</span><a class="brand-section" href="{root}"{active}>{g['galleryHome']}</a></div>
 <nav>{nav}</nav><details class="langs"><summary aria-label="{g['language']}">{loc['short']} ▾</summary><div>{options}</div></details>
