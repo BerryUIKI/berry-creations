@@ -147,3 +147,38 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   }, {rootMargin: '0px 0px 0px 0px'});
   document.querySelectorAll('.chats figure').forEach(row => messages.observe(row));
 }
+
+const wallView = document.querySelector('.wall-view');
+if (wallView) {
+  const thumbs = Array.from(document.querySelectorAll('.walls button'));
+  const full = wallView.querySelector('img');
+  let current = 0;
+  function show(index) {
+    current = (index + thumbs.length) % thumbs.length;
+    const image = thumbs[current].querySelector('img');
+    full.src = image.src;
+    full.alt = image.alt;
+    wallView.querySelector('strong').textContent = image.alt;
+  }
+  thumbs.forEach((button, i) => button.onclick = () => {
+    show(i);
+    wallView.showModal();
+  });
+  wallView.querySelectorAll('[data-step]').forEach(button => {
+    button.onclick = () => show(current + Number(button.dataset.step));
+  });
+  wallView.onkeydown = e => {
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  };
+  wallView.onclick = e => { if (e.target === wallView) wallView.close(); };
+  let start;
+  full.ontouchstart = e => { start = e.touches[0]; };
+  full.ontouchend = e => {
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.clientX;
+    const dy = e.changedTouches[0].clientY - start.clientY;
+    if (Math.abs(dx) > Math.max(48, Math.abs(dy))) show(current + (dx < 0 ? 1 : -1));
+    start = null;
+  };
+}

@@ -101,6 +101,57 @@
           "睡着了"
         ]
       ]
+    },
+    "nowork": {
+      "story": "闹钟响了三次，花雨琦才把自己从被窝里拔出来。下午六点，电脑刚合上，小翅膀已经飞到了电梯口。",
+      "chats": [
+        [
+          "起床了吗？",
+          "再睡五分钟"
+        ],
+        [
+          "下午喝什么？",
+          "奶茶续命"
+        ],
+        [
+          "到点了吗？",
+          "下班啦"
+        ]
+      ]
+    },
+    "spring2027": {
+      "story": "花雨琦把金羊窗花贴上玻璃，转身就闻到饺子香。等到元宵，她提着一盏小羊灯，把新年的第一轮圆月送回家。",
+      "chats": [
+        [
+          "年夜饭吃什么？",
+          "饺子出锅啦"
+        ],
+        [
+          "新年好！",
+          "红包来啦"
+        ],
+        [
+          "今晚去哪儿？",
+          "一起看花灯"
+        ]
+      ]
+    },
+    "love": {
+      "story": "花雨琦把情书折了三次才塞进信封。傍晚忽然下起雨，等在街角的人把伞往她这边挪了挪。",
+      "chats": [
+        [
+          "写给谁的？",
+          "给你的信"
+        ],
+        [
+          "还生气吗？",
+          "抱一下就好"
+        ],
+        [
+          "外面下雨了",
+          "一起撑伞"
+        ]
+      ]
     }
   },
   "zh-hant": {
@@ -203,6 +254,57 @@
         [
           "還醒著嗎？",
           "睡著了"
+        ]
+      ]
+    },
+    "nowork": {
+      "story": "鬧鐘響了三次，花雨琦才爬出被窩。下午六點，電腦剛闔上，小翅膀已經飛到電梯口。",
+      "chats": [
+        [
+          "起床了嗎？",
+          "再睡五分鐘"
+        ],
+        [
+          "下午喝什麼？",
+          "珍奶續命"
+        ],
+        [
+          "時間到了嗎？",
+          "下班啦"
+        ]
+      ]
+    },
+    "spring2027": {
+      "story": "花雨琦貼好金羊窗花，就聞到餃子香。到了元宵，她提著小羊燈，陪新年的第一輪滿月回家。",
+      "chats": [
+        [
+          "年夜飯吃什麼？",
+          "餃子上桌了"
+        ],
+        [
+          "新年快樂！",
+          "紅包來啦"
+        ],
+        [
+          "今晚去哪？",
+          "一起看花燈"
+        ]
+      ]
+    },
+    "love": {
+      "story": "花雨琦把情書摺了三次才放進信封。傍晚突然下起雨，等在街角的人把傘往她這邊挪了挪。",
+      "chats": [
+        [
+          "寫給誰的？",
+          "給你的信"
+        ],
+        [
+          "還生氣嗎？",
+          "抱一下就好"
+        ],
+        [
+          "外面下雨了",
+          "一起撐傘"
         ]
       ]
     }
@@ -309,6 +411,57 @@
           "Fast asleep"
         ]
       ]
+    },
+    "nowork": {
+      "story": "It takes three alarms to get BerryUIKI out of bed. At six sharp, her wings are halfway to the lift before her laptop clicks shut.",
+      "chats": [
+        [
+          "Are you up?",
+          "Five more minutes"
+        ],
+        [
+          "Afternoon pick-me-up?",
+          "Bubble tea!"
+        ],
+        [
+          "Is it time yet?",
+          "Out of here!"
+        ]
+      ]
+    },
+    "spring2027": {
+      "story": "BerryUIKI hangs a paper goat in the window just as the dumplings are ready. At the Lantern Festival, a little goat lantern lights her way home under the first full moon of the year.",
+      "chats": [
+        [
+          "What’s for dinner?",
+          "Dumplings!"
+        ],
+        [
+          "Happy New Year!",
+          "A red envelope for you"
+        ],
+        [
+          "Plans tonight?",
+          "Let’s see the lanterns"
+        ]
+      ]
+    },
+    "love": {
+      "story": "BerryUIKI folds the letter three times to fit the envelope. At dusk it starts to rain. Someone waiting on the corner tilts an umbrella her way.",
+      "chats": [
+        [
+          "Who’s it for?",
+          "A letter for you"
+        ],
+        [
+          "Still mad?",
+          "A hug will do"
+        ],
+        [
+          "It’s raining",
+          "Share my umbrella"
+        ]
+      ]
     }
   },
   "ja": {
@@ -411,6 +564,57 @@
         [
           "起きてる？",
           "ぐっすり"
+        ]
+      ]
+    },
+    "nowork": {
+      "story": "目覚ましが三度鳴って、ようやく布団を出た。夕方6時、パソコンを閉じるより先に小さな翼はエレベーターへ。",
+      "chats": [
+        [
+          "起きた？",
+          "あと5分"
+        ],
+        [
+          "何飲む？",
+          "タピオカ！"
+        ],
+        [
+          "もう時間？",
+          "お先に！"
+        ]
+      ]
+    },
+    "spring2027": {
+      "story": "窓に羊の切り絵を飾ると、餃子のいい香り。元宵節には羊の灯籠を手に、新年最初の満月の下を歩いて帰る。",
+      "chats": [
+        [
+          "今夜のご飯は？",
+          "餃子だよ"
+        ],
+        [
+          "あけましておめでとう！",
+          "お年玉だよ"
+        ],
+        [
+          "今夜は？",
+          "灯籠を見に行こう"
+        ]
+      ]
+    },
+    "love": {
+      "story": "手紙を三つ折りにして封筒へ。夕暮れの通り雨に、角で待っていた人がそっと傘を傾けてくれた。",
+      "chats": [
+        [
+          "誰に書いたの？",
+          "君への手紙"
+        ],
+        [
+          "まだ怒ってる？",
+          "ぎゅっとして"
+        ],
+        [
+          "雨だよ",
+          "相合い傘"
         ]
       ]
     }
@@ -517,6 +721,57 @@
           "쿨쿨"
         ]
       ]
+    },
+    "nowork": {
+      "story": "알람이 세 번 울려야 이불 밖으로 나온다. 저녁 여섯 시에는 노트북을 닫기도 전에 작은 날개가 엘리베이터로 향한다.",
+      "chats": [
+        [
+          "일어났어?",
+          "5분만 더"
+        ],
+        [
+          "뭐 마실래?",
+          "버블티!"
+        ],
+        [
+          "시간 됐어?",
+          "퇴근이다!"
+        ]
+      ]
+    },
+    "spring2027": {
+      "story": "창문에 종이 양을 붙이니 만두 냄새가 솔솔 난다. 정월 대보름에는 양 모양 등을 들고 보름달 아래 집으로 돌아간다.",
+      "chats": [
+        [
+          "저녁은 뭐야?",
+          "만두야!"
+        ],
+        [
+          "새해 복 많이 받아!",
+          "세뱃돈 받으세요"
+        ],
+        [
+          "오늘 밤 뭐 해?",
+          "등불 보러 가자"
+        ]
+      ]
+    },
+    "love": {
+      "story": "편지를 세 번 접어 봉투에 넣었다. 해 질 무렵 비가 내리자 모퉁이에서 기다리던 사람이 우산을 살짝 기울여 줬다.",
+      "chats": [
+        [
+          "누구한테 써?",
+          "너에게 쓴 편지"
+        ],
+        [
+          "아직 화났어?",
+          "안아 줘"
+        ],
+        [
+          "비 온다",
+          "우산 같이 쓰자"
+        ]
+      ]
     }
   },
   "fr": {
@@ -621,6 +876,57 @@
           "À poings fermés"
         ]
       ]
+    },
+    "nowork": {
+      "story": "Il faut trois sonneries pour tirer BerryUIKI du lit. À 18 h, ses ailes filent vers l’ascenseur avant même que son ordinateur se referme.",
+      "chats": [
+        [
+          "Debout ?",
+          "Encore cinq minutes"
+        ],
+        [
+          "On boit quoi ?",
+          "Un thé aux perles !"
+        ],
+        [
+          "C’est l’heure ?",
+          "Je file !"
+        ]
+      ]
+    },
+    "spring2027": {
+      "story": "BerryUIKI colle une chèvre en papier à la fenêtre. Les raviolis sont prêts ! À la fête des Lanternes, une petite chèvre lumineuse la guide sous la première pleine lune de l’année.",
+      "chats": [
+        [
+          "Au menu ?",
+          "Des raviolis !"
+        ],
+        [
+          "Bonne année !",
+          "Une enveloppe rouge pour toi"
+        ],
+        [
+          "Ce soir ?",
+          "Allons voir les lanternes"
+        ]
+      ]
+    },
+    "love": {
+      "story": "BerryUIKI plie sa lettre en trois. À la tombée du jour, la pluie arrive. Au coin de la rue, un parapluie s’incline vers elle.",
+      "chats": [
+        [
+          "Pour qui ?",
+          "Pour toi"
+        ],
+        [
+          "Encore fâchée ?",
+          "Un câlin suffit"
+        ],
+        [
+          "Il pleut",
+          "Viens sous mon parapluie"
+        ]
+      ]
     }
   },
   "de": {
@@ -723,6 +1029,57 @@
         [
           "Noch wach?",
           "Tief im Schlaf"
+        ]
+      ]
+    },
+    "nowork": {
+      "story": "Erst beim dritten Klingeln kommt BerryUIKI aus dem Bett. Um sechs sind ihre Flügel schon am Aufzug, bevor der Laptop zuklappt.",
+      "chats": [
+        [
+          "Schon wach?",
+          "Noch fünf Minuten"
+        ],
+        [
+          "Was trinken wir?",
+          "Bubble Tea!"
+        ],
+        [
+          "Schon so spät?",
+          "Feierabend!"
+        ]
+      ]
+    },
+    "spring2027": {
+      "story": "Kaum klebt die Papierziege am Fenster, duftet es nach Teigtaschen. Zum Laternenfest trägt BerryUIKI eine Ziegenlaterne im Licht des ersten Vollmonds nach Hause.",
+      "chats": [
+        [
+          "Was gibt’s heute?",
+          "Teigtaschen!"
+        ],
+        [
+          "Frohes neues Jahr!",
+          "Ein roter Umschlag für dich"
+        ],
+        [
+          "Heute Abend?",
+          "Lass uns Laternen anschauen"
+        ]
+      ]
+    },
+    "love": {
+      "story": "BerryUIKI faltet den Brief dreimal. Als es abends regnet, neigt sich an der Straßenecke ein Schirm in ihre Richtung.",
+      "chats": [
+        [
+          "Für wen ist der?",
+          "Für dich"
+        ],
+        [
+          "Noch sauer?",
+          "Drück mich"
+        ],
+        [
+          "Es regnet",
+          "Komm unter meinen Schirm"
         ]
       ]
     }

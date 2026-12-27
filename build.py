@@ -10,6 +10,8 @@ COPY = json.loads(Path("copy.json").read_text())
 esc_attr = esc
 PET_REPO = "https://github.com/BerryUIKI/Huayuqi-Pet-Releases"
 ALBUMS = {
+    "love": ("huayuqi", 24),
+    "nowork": ("huayuqi", 24), "spring2027": ("huayuqi", 6),
     "mood": ("huayuqi", 24),
     "daily": ("huayuqi", 24), "office": ("huayuqi", 24),
     "code": ("huayuqi", 24), "ai": ("huayuqi", 24),
@@ -20,10 +22,13 @@ WECHAT = {"daily": 'https://sticker.weixin.qq.com/cgi-bin/mmemoticon-bin/emotico
 WECHAT.update(code="https://w.url.cn/s/ABlAQ8I", office="https://w.url.cn/s/AuuGX7j",
               ai="https://w.url.cn/s/AUfcLoR")
 STORIES = json.loads(Path("stories.json").read_text())
-REPLIES = {"daily": (17, 19, 24), "office": (3, 18, 22), "code": (2, 5, 22),
+PLAIN_ONLY = {"love": "BerryUIKILoveDiary", "mood": "BerryUIKIMoodAlbum", "nowork": "BerryUIKINoWork",
+              "spring2027": "BerryUIKISpring2027"}
+REPLIES = {"love": (3, 14, 20), "nowork": (1, 9, 21), "spring2027": (2, 4, 6),
+           "daily": (17, 19, 24), "office": (3, 18, 22), "code": (2, 5, 22),
            "ai": (7, 16, 24), "mood": (3, 23, 24), "ghost": (1, 14, 12)}
 MULTILINGUAL = {"daily": "HuayuqiDaily", "office": "PixelOffice", "code": "BerryUIKICodeMode", "ai": "BerryUIKIAILab"}
-GALLERY_ROUTES = ["", "pets/huayuqi/", "characters/huayuqi/", "characters/dollarhua/", "characters/spirit/"]
+GALLERY_ROUTES = ["", "wallpapers/", "pets/huayuqi/", "characters/huayuqi/", "characters/dollarhua/", "characters/spirit/"]
 GALLERY_ROUTES.extend(f"stickers/{key}/" for key in ALBUMS)
 
 
@@ -46,7 +51,7 @@ def album_art(key, locale):
 def badge(key):
     # Actual gallery launch dates, in UTC. The browser expires labels without a rebuild.
     launched = dict.fromkeys(MULTILINGUAL, "2026-12-26")
-    launched["mood"] = "2026-12-26"
+    launched.update(mood="2026-12-26", nowork="2026-12-26", spring2027="2026-12-26", love="2026-12-27")
     return f'<span class="fresh" hidden data-launched="{launched[key]}">NEW</span>' if key in launched else ""
 
 
@@ -73,7 +78,24 @@ def render(locale, route):
     title = g["title"]
     social = ""
     content = ""
-    if route == "pets/huayuqi/":
+    if route == "wallpapers/":
+        title = g["wallpapers"]
+        collections = (("classic", 12), ("small", 12), ("scenes", 6))
+        content = f'<p class="story">{g["wallIntro"]}</p><div class="studio-tabs">'
+        content += "".join(f'<a href="#{k}">{g[k]} · {n}</a>' for k, n in collections) + '</div>'
+        for k, n in collections:
+            content += f'<section id="{k}"><h2>{g[k]}</h2><div class="walls">'
+            for i in range(1, n + 1):
+                label = f"{g[k]} · {i:02}"
+                content += f"""<button type="button" aria-label="{g['preview']} · {label}">
+<img src="/art/wallpapers/{k}-{i:02}.webp" alt="{label}" width="960" height="540" loading="lazy" draggable="false">
+<span>{i:02}</span></button>"""
+            content += "</div></section>"
+        content += f"""<dialog class="wall-view" aria-label="{title}">
+<form method="dialog"><button autofocus>× {g['closePreview']}</button></form>
+<img alt="" draggable="false"><div><button data-step="-1">←</button><strong aria-live="polite"></strong><button data-step="1">→</button></div></dialog>"""
+        social = f'<meta property="og:image" content="{SITE}/art/wallpapers/scenes-02.webp">'
+    elif route == "pets/huayuqi/":
         title = g["huayuqi"] + " · Codex"
         moves = "".join(f'<button type="button" data-move="{row}">{name}</button>'
                         for row, name in zip((0, 1, 3, 4, 6, 7), g["moves"].split()))
@@ -113,14 +135,14 @@ def render(locale, route):
         wechat = "微信" if locale in ("zh", "zh-hant") else "WeChat"
         legacy = wx and key == "ai"
         notice = f'<p class="legacy-preview">{g["legacyPreview"]}</p>' if legacy else ""
-        if key in MULTILINGUAL or key == "mood":
+        if key in MULTILINGUAL or key in PLAIN_ONLY:
             editions = {"zh":"中文", "en":"English", "plain":g["neutral"]}
             caption = g["neutral"] if key in ("daily", "code") else g["captioned"]
             # A WeChat preview starts with the closest Telegram edition.
             tg = ("plain" if key in ("daily", "code") else "zh") if wx else version
-            if key == "mood":
+            if key in PLAIN_ONLY:
                 tg = version = "plain"
-            tg_art = key if key == "mood" else key + {"zh":"", "en":"-en", "plain":"-neutral"}[tg]
+            tg_art = key if key in PLAIN_ONLY else key + {"zh":"", "en":"-en", "plain":"-neutral"}[tg]
             art = ("vibe" if legacy else key + "-wx") if wx else tg_art
             content += '<div id="preview"></div><div class="actions">'
             if key in WECHAT:
@@ -129,7 +151,7 @@ def render(locale, route):
                                            f"{title} · {caption}", notice + f'<p>{g["hint"]}</p>',
                                            new_tab, wx=True, subtitle=subtitle)
             variant = {"zh":"ZH", "en":"EN", "plain":"NoText"}[tg]
-            slug = "BerryUIKIMoodAlbum" if key == "mood" else MULTILINGUAL[key]
+            slug = PLAIN_ONLY[key] if key in PLAIN_ONLY else MULTILINGUAL[key]
             if (key, tg) == ("daily", "ZH"):
                 slug = "BerryUIKIDaily"
             destination = f"https://t.me/addstickers/{slug}_{variant}_by_BerryUIKI_bot"
@@ -165,7 +187,7 @@ def render(locale, route):
   <form method="dialog"><button autofocus>× {g['closePreview']}</button></form>
   <div class="poster-scroll" tabindex="0"></div>
 </dialog>
-<img class="studio-poster" width="1080" height="1745" src="{media}{art}.jpg" alt="{title} · {count} {g['stickers']}">
+<img class="studio-poster" width="1080" height="{1064 if key == 'spring2027' else 1745}" src="{media}{art}.jpg" alt="{title} · {count} {g['stickers']}">
 <p>© BerryUIKI</p>"""
         sheet = key + "-wx" if wx else art
         content += f'<h2>{g["chats"]}</h2><div class="chats">'
@@ -222,7 +244,7 @@ def render(locale, route):
     loc = next(l for l in LANGS if l["code"] == locale)
     active = ' aria-current="page"' if not route else ""
     nav = ""
-    for section, label in (("characters/", "characters"),("stickers/", "stickers"),("pets/huayuqi/", "pets")):
+    for section, label in (("characters/", "characters"),("stickers/", "stickers"),("pets/huayuqi/", "pets"), ("wallpapers/", "wallpapers")):
         current = ' aria-current="page"' if route.startswith(section) else ""
         nav += f'<a href="{root}{section}"{current}>{g[label]}</a>'
     return f"""<!doctype html>
@@ -231,9 +253,9 @@ def render(locale, route):
 <title>{title if not route else title + ' · BerryUIKI'}</title><meta name="description" content="{title} · {g['intro']}">
 {social}<link rel="canonical" href="{SITE}{root}{route}">{alternate}
 <link rel="alternate" hreflang="x-default" href="{SITE}/en/{route}">
-<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css?v=direct1">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css?v=walls1">
 <script>try{{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}}catch{{}}</script>
-<script defer src="/gallery.js?v=direct1"></script></head>
+<script defer src="/gallery.js?v=walls1"></script></head>
 <body><header><div class="identity"><a class="brand" href="https://berryuiki.com/{locale}/" title="{g['back']}" aria-label="BerryUIKI · {g['back']}"><img src="/favicon.svg" alt="" width="32" height="32">BerryUIKI</a>
 <span aria-hidden="true">/</span><a class="brand-section" href="{root}"{active}>{g['galleryHome']}</a></div>
 <nav>{nav}</nav><details class="langs"><summary aria-label="{g['language']}">{loc['short']} ▾</summary><div>{options}</div></details>

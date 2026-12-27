@@ -46,7 +46,15 @@
     "captioned": "中文配字",
     "price": "10 微信豆",
     "legacyPreview": "这里展示的是 AI v1 旧版无字原稿。微信上架版有配字，具体画面请以微信商店为准。",
-    "preview": "预览"
+    "preview": "预览",
+    "nowork": "花雨琦不想上班",
+    "spring2027": "花雨琦的羊年新春 · 2027",
+    "love": "花雨琦恋爱日记",
+    "wallpapers": "壁纸",
+    "classic": "极简日常",
+    "small": "小人物留白",
+    "scenes": "沉浸式生活场景",
+    "wallIntro": "花雨琦的一天，从窗边的晨光到深夜的星星。三组桌面壁纸，共 30 张，仅供预览。"
   },
   "zh-hant": {
     "newTab": "在新分頁開啟",
@@ -95,7 +103,15 @@
     "captioned": "中文配字",
     "price": "10 微信豆",
     "legacyPreview": "這裡展示的是 AI v1 舊版無字原稿。微信上架版有配字，實際畫面請以微信商店為準。",
-    "preview": "預覽"
+    "preview": "預覽",
+    "nowork": "花雨琦不想上班",
+    "spring2027": "花雨琦的羊年新春 · 2027",
+    "love": "花雨琦戀愛日記",
+    "wallpapers": "桌布",
+    "classic": "極簡日常",
+    "small": "小人物留白",
+    "scenes": "沉浸式生活場景",
+    "wallIntro": "花雨琦的一天，從窗邊晨光到深夜星星。三組桌布，共 30 張，僅供預覽。"
   },
   "en": {
     "newTab": "Opens in a new tab",
@@ -144,7 +160,15 @@
     "captioned": "Chinese captions",
     "price": "10 WeChat Beans",
     "legacyPreview": "This preview shows the original AI v1 artwork without text. The WeChat edition has captions. See WeChat for the current artwork.",
-    "preview": "Preview"
+    "preview": "Preview",
+    "nowork": "Not Today, Work!",
+    "spring2027": "Year of the Goat · 2027",
+    "love": "Love Diary",
+    "wallpapers": "Wallpapers",
+    "classic": "Everyday moments",
+    "small": "Room to breathe",
+    "scenes": "Scenes from life",
+    "wallIntro": "Follow BerryUIKI from the first light at the window to the last star at night. Three desktop collections, 30 previews."
   },
   "ja": {
     "newTab": "新しいタブで開く",
@@ -193,7 +217,15 @@
     "captioned": "中国語の文字入り",
     "price": "10 微信豆",
     "legacyPreview": "こちらは文字のない旧版 AI v1 の原画です。WeChat 配信版は文字入りです。最新の絵柄は WeChat でご確認ください。",
-    "preview": "プレビュー"
+    "preview": "プレビュー",
+    "nowork": "今日は働きたくない",
+    "spring2027": "未年の春節 · 2027",
+    "love": "恋の日記",
+    "wallpapers": "壁紙",
+    "classic": "シンプルな日常",
+    "small": "余白のある風景",
+    "scenes": "暮らしの一場面",
+    "wallIntro": "窓辺の朝日から夜空の星まで。デスクトップ壁紙3シリーズ、全30点のプレビュー。"
   },
   "ko": {
     "newTab": "새 탭에서 열기",
@@ -242,7 +274,15 @@
     "captioned": "중국어 자막",
     "price": "10 微信豆",
     "legacyPreview": "미리보기는 글자가 없는 AI v1 초기 원화입니다. 위챗 버전에는 글자가 있습니다. 실제 그림은 위챗에서 확인하세요.",
-    "preview": "미리보기"
+    "preview": "미리보기",
+    "nowork": "오늘은 출근하기 싫어",
+    "spring2027": "양의 해 설맞이 · 2027",
+    "love": "연애 일기",
+    "wallpapers": "배경화면",
+    "classic": "소박한 일상",
+    "small": "여백이 있는 풍경",
+    "scenes": "일상의 한 장면",
+    "wallIntro": "창가의 아침 햇살부터 밤하늘의 별까지. 데스크톱 배경화면 세 시리즈, 총 30장 미리보기."
   },
   "de": {
     "newTab": "Öffnet in neuem Tab",
@@ -291,7 +331,15 @@
     "captioned": "Chinesischer Text",
     "price": "10 微信豆",
     "legacyPreview": "Die Vorschau zeigt die frühe Fassung AI v1 ohne Text. Die WeChat-Version enthält Text. Die aktuellen Motive findest du in WeChat.",
-    "preview": "Vorschau"
+    "preview": "Vorschau",
+    "nowork": "Heute keine Lust auf Arbeit",
+    "spring2027": "Jahr der Ziege · 2027",
+    "love": "Liebestagebuch",
+    "wallpapers": "Hintergründe",
+    "classic": "Alltagsmomente",
+    "small": "Viel Freiraum",
+    "scenes": "Mitten im Leben",
+    "wallIntro": "Vom ersten Licht am Fenster bis zum letzten Stern. Drei Serien mit 30 Desktop-Vorschauen."
   },
   "fr": {
     "newTab": "Ouvre un nouvel onglet",
@@ -340,6 +388,14 @@
     "captioned": "Texte chinois",
     "price": "10 微信豆",
     "legacyPreview": "Cet aperçu montre les dessins sans texte de la première version AI v1. La version WeChat contient du texte. Consultez WeChat pour voir les dessins actuels.",
-    "preview": "Aperçu"
+    "preview": "Aperçu",
+    "nowork": "Pas de boulot aujourd’hui !",
+    "spring2027": "Année de la chèvre · 2027",
+    "love": "Journal amoureux",
+    "wallpapers": "Fonds d’écran",
+    "classic": "Instants du quotidien",
+    "small": "Grands espaces",
+    "scenes": "Scènes de vie",
+    "wallIntro": "De la lumière du matin aux étoiles du soir. Trois collections et 30 aperçus pour le bureau."
   }
 }
