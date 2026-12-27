@@ -23,7 +23,7 @@ WECHAT = {"daily": 'https://sticker.weixin.qq.com/cgi-bin/mmemoticon-bin/emotico
 WECHAT.update(code="https://w.url.cn/s/ABlAQ8I", office="https://w.url.cn/s/AuuGX7j",
               ai="https://w.url.cn/s/AUfcLoR")
 STORIES = json.loads(Path("stories.json").read_text())
-PLAIN_ONLY = {"love": "BerryUIKILoveDiary", "mood": "BerryUIKIMoodAlbum", "nowork": "BerryUIKINoWork",
+PLAIN_ONLY = {"emotions": "BerryUIKIEmotions", "love": "BerryUIKILoveDiary", "mood": "BerryUIKIMoodAlbum", "nowork": "BerryUIKINoWork",
               "spring2027": "BerryUIKISpring2027"}
 REPLIES = {"emotions": (6, 11, 19),
            "love": (3, 14, 20), "nowork": (1, 9, 21), "spring2027": (2, 4, 6),

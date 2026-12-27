@@ -35,7 +35,7 @@ class Gallery(unittest.TestCase):
                     self.assertIn(f'href="/{other}/{route}"', html)
                 if route in [f"stickers/{k}/" for k in build.MULTILINGUAL]:
                     self.assertEqual(html.count('class="install '), 2)
-                if route in ("stickers/nowork/", "stickers/spring2027/"):
+                if route in ("stickers/emotions/", "stickers/nowork/", "stickers/spring2027/"):
                     key = route.split("/")[1]
                     self.assertIn(build.PLAIN_ONLY[key] + "_NoText_by_BerryUIKI_bot", html)
                     self.assertEqual(html.count('class="install '), 1)
@@ -52,7 +52,7 @@ class Gallery(unittest.TestCase):
                     self.assertEqual(html.count('src="/art/wallpapers/'), 30)
                     self.assertNotIn(".zip", html)
                 if route == "stickers/emotions/":
-                    self.assertNotIn('class="actions"', html)
+                    self.assertIn("https://t.me/addstickers/BerryUIKIEmotions_NoText_by_BerryUIKI_bot", html)
                     self.assertIn('/art/emotions.jpg', html)
                     self.assertIn('/art/chat-emotions.webp', html)
                 if route == "stickers/love/":
