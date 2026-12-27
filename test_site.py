@@ -35,6 +35,19 @@ class Gallery(unittest.TestCase):
                     self.assertIn(f'href="/{other}/{route}"', html)
                 if route in [f"stickers/{k}/" for k in build.MULTILINGUAL]:
                     self.assertEqual(html.count('class="install '), 2)
+                if route in ("stickers/nowork/", "stickers/spring2027/"):
+                    key = route.split("/")[1]
+                    self.assertIn(build.PLAIN_ONLY[key] + "_NoText_by_BerryUIKI_bot", html)
+                    self.assertEqual(html.count('class="install '), 1)
+                    self.assertNotIn('class="versions"', html)
+                    self.assertIn(f"/art/{key}-telegram.png", html)
+                    self.assertIn(f"/art/chat-{key}.webp", html)
+                if route == "wallpapers/":
+                    self.assertEqual(html.count('src="/art/wallpapers/'), 30)
+                    self.assertNotIn(".zip", html)
+                if route == "stickers/love/":
+                    self.assertIn("BerryUIKILoveDiary_NoText_by_BerryUIKI_bot", html)
+                    self.assertNotIn("install wechat", html)
                 if route == "stickers/mood/":
                     self.assertIn("BerryUIKIMoodAlbum_NoText_by_BerryUIKI_bot", html)
                     self.assertNotIn("versions", html)

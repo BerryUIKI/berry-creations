@@ -132,3 +132,14 @@ main h1{overflow-wrap:anywhere}
 .versions summary::-webkit-details-marker{display:none}
 .versions summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
 .versions[open] summary::after{transform:translateY(2px) rotate(225deg)}
+nav{flex-wrap:wrap;gap:10px 22px}
+@media(max-width:1220px){header{flex-wrap:wrap}nav{order:5;width:100%}}
+@media(max-width:600px){nav{gap:8px 15px}}
+.walls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}
+.walls button{position:relative;padding:0;overflow:hidden;border-radius:15px;box-shadow:3px 4px var(--line);cursor:zoom-in}
+.walls img{display:block;width:100%;height:auto}
+.walls span{position:absolute;bottom:9px;left:10px;font:700 13px monospace;padding:4px 8px;background:#231833bf;color:white;border-radius:6px}
+.wall-view{width:min(990px,95vw);padding:10px;border-radius:16px}
+.wall-view img{display:block;width:100%;max-height:calc(95dvh - 144px);object-fit:contain;border-radius:8px}
+.wall-view div{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:center;padding:12px 4px 2px}
+.wall-view button{min-height:44px}
