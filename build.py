@@ -28,7 +28,7 @@ REPLIES = {"love": (3, 14, 20), "nowork": (1, 9, 21), "spring2027": (2, 4, 6),
            "daily": (17, 19, 24), "office": (3, 18, 22), "code": (2, 5, 22),
            "ai": (7, 16, 24), "mood": (3, 23, 24), "ghost": (1, 14, 12)}
 MULTILINGUAL = {"daily": "HuayuqiDaily", "office": "PixelOffice", "code": "BerryUIKICodeMode", "ai": "BerryUIKIAILab"}
-GALLERY_ROUTES = ["", "wallpapers/", "pets/huayuqi/", "characters/huayuqi/", "characters/dollarhua/", "characters/spirit/"]
+GALLERY_ROUTES = ["", "wallpapers/", "wallpapers/mobile/", "pets/huayuqi/", "characters/huayuqi/", "characters/dollarhua/", "characters/spirit/"]
 GALLERY_ROUTES.extend(f"stickers/{key}/" for key in ALBUMS)
 
 
@@ -78,23 +78,35 @@ def render(locale, route):
     title = g["title"]
     social = ""
     content = ""
-    if route == "wallpapers/":
-        title = g["wallpapers"]
-        collections = (("classic", 12), ("small", 12), ("scenes", 6))
-        content = f'<p class="story">{g["wallIntro"]}</p><div class="studio-tabs">'
+    if route.startswith("wallpapers/"):
+        phone = route == "wallpapers/mobile/"
+        title = g["phone" if phone else "desktop"]
+        collections = (("sea", 3), ("sakura", 3), ("moon", 3)) if phone else (
+            ("classic", 12), ("small", 12), ("scenes", 6))
+        content = '<div class="studio-tabs">'
+        for path, device in (("wallpapers/", "desktop"), ("wallpapers/mobile/", "phone")):
+            current = ' aria-current="page"' if path == route else ""
+            content += f'<a{current} href="{root}{path}">{g[device]}</a>'
+        intro = g["phoneIntro" if phone else "wallIntro"]
+        content += f'</div><p class="story">{intro}</p><div class="studio-tabs">'
         content += "".join(f'<a href="#{k}">{g[k]} · {n}</a>' for k, n in collections) + '</div>'
         for k, n in collections:
-            content += f'<section id="{k}"><h2>{g[k]}</h2><div class="walls">'
-            for i in range(1, n + 1):
-                label = f"{g[k]} · {i:02}"
+            layout = "walls phones" if phone else "walls"
+            content += f'<section id="{k}"><h2>{g[k]}</h2><div class="{layout}">'
+            variants = ("clock", "lock", "home") if phone else [f"{i:02}" for i in range(1, n + 1)]
+            for variant in variants:
+                kind = g["app" if variant == "home" else variant] if phone else variant
+                label = f"{g[k]} · {kind}"
+                dimensions = "" if phone else 'width="960" height="540"'
                 content += f"""<button type="button" aria-label="{g['preview']} · {label}">
-<img src="/art/wallpapers/{k}-{i:02}.webp" alt="{label}" width="960" height="540" loading="lazy" draggable="false">
-<span>{i:02}</span></button>"""
+<img src="/art/wallpapers/{k}-{variant}.webp" alt="{label}" {dimensions} loading="lazy" draggable="false">
+<span>{kind}</span></button>"""
             content += "</div></section>"
         content += f"""<dialog class="wall-view" aria-label="{title}">
 <form method="dialog"><button autofocus>× {g['closePreview']}</button></form>
 <img alt="" draggable="false"><div><button data-step="-1">←</button><strong aria-live="polite"></strong><button data-step="1">→</button></div></dialog>"""
-        social = f'<meta property="og:image" content="{SITE}/art/wallpapers/scenes-02.webp">'
+        cover = "sea-clock" if phone else "scenes-02"
+        social = f'<meta property="og:image" content="{SITE}/art/wallpapers/{cover}.webp">'
     elif route == "pets/huayuqi/":
         title = g["huayuqi"] + " · Codex"
         moves = "".join(f'<button type="button" data-move="{row}">{name}</button>'

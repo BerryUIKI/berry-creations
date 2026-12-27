@@ -54,7 +54,16 @@
     "classic": "极简日常",
     "small": "小人物留白",
     "scenes": "沉浸式生活场景",
-    "wallIntro": "花雨琦的一天，从窗边的晨光到深夜的星星。三组桌面壁纸，共 30 张，仅供预览。"
+    "wallIntro": "花雨琦的一天，从窗边的晨光到深夜的星星。三组桌面壁纸，共 30 张，仅供预览。",
+    "phone": "手机壁纸",
+    "desktop": "电脑壁纸",
+    "sea": "海边电车",
+    "sakura": "樱花晨光",
+    "moon": "月夜屋顶",
+    "clock": "互动锁屏",
+    "lock": "普通锁屏",
+    "app": "App 主屏",
+    "phoneIntro": "三个主题，九张预览。互动锁屏为系统时钟留出位置，主屏保留简洁背景。"
   },
   "zh-hant": {
     "newTab": "在新分頁開啟",
@@ -111,7 +120,16 @@
     "classic": "極簡日常",
     "small": "小人物留白",
     "scenes": "沉浸式生活場景",
-    "wallIntro": "花雨琦的一天，從窗邊晨光到深夜星星。三組桌布，共 30 張，僅供預覽。"
+    "wallIntro": "花雨琦的一天，從窗邊晨光到深夜星星。三組桌布，共 30 張，僅供預覽。",
+    "phone": "手機桌布",
+    "desktop": "電腦桌布",
+    "sea": "海邊電車",
+    "sakura": "櫻花晨光",
+    "moon": "月夜屋頂",
+    "clock": "互動鎖定畫面",
+    "lock": "一般鎖定畫面",
+    "app": "主畫面",
+    "phoneIntro": "三個主題，九張預覽。互動鎖定畫面為時鐘留出空間，主畫面保留簡潔背景。"
   },
   "en": {
     "newTab": "Opens in a new tab",
@@ -168,7 +186,16 @@
     "classic": "Everyday moments",
     "small": "Room to breathe",
     "scenes": "Scenes from life",
-    "wallIntro": "Follow BerryUIKI from the first light at the window to the last star at night. Three desktop collections, 30 previews."
+    "wallIntro": "Follow BerryUIKI from the first light at the window to the last star at night. Three desktop collections, 30 previews.",
+    "phone": "Phone wallpapers",
+    "desktop": "Desktop wallpapers",
+    "sea": "Seaside train",
+    "sakura": "Cherry blossom morning",
+    "moon": "Moonlit rooftop",
+    "clock": "Clock lock screen",
+    "lock": "Lock screen",
+    "app": "Home screen",
+    "phoneIntro": "Nine previews across three themes. Pair a pose that frames the clock with a quiet background for your apps."
   },
   "ja": {
     "newTab": "新しいタブで開く",
@@ -225,7 +252,16 @@
     "classic": "シンプルな日常",
     "small": "余白のある風景",
     "scenes": "暮らしの一場面",
-    "wallIntro": "窓辺の朝日から夜空の星まで。デスクトップ壁紙3シリーズ、全30点のプレビュー。"
+    "wallIntro": "窓辺の朝日から夜空の星まで。デスクトップ壁紙3シリーズ、全30点のプレビュー。",
+    "phone": "スマホ壁紙",
+    "desktop": "PC壁紙",
+    "sea": "海辺の電車",
+    "sakura": "桜の朝",
+    "moon": "月夜の屋根",
+    "clock": "時計に合わせる壁紙",
+    "lock": "ロック画面",
+    "app": "ホーム画面",
+    "phoneIntro": "3つのテーマで全9枚。時計に合わせたポーズと、アイコンが映えるシンプルな背景を楽しめます。"
   },
   "ko": {
     "newTab": "새 탭에서 열기",
@@ -282,7 +318,16 @@
     "classic": "소박한 일상",
     "small": "여백이 있는 풍경",
     "scenes": "일상의 한 장면",
-    "wallIntro": "창가의 아침 햇살부터 밤하늘의 별까지. 데스크톱 배경화면 세 시리즈, 총 30장 미리보기."
+    "wallIntro": "창가의 아침 햇살부터 밤하늘의 별까지. 데스크톱 배경화면 세 시리즈, 총 30장 미리보기.",
+    "phone": "휴대폰 배경화면",
+    "desktop": "PC 배경화면",
+    "sea": "바닷가 전차",
+    "sakura": "벚꽃 아침",
+    "moon": "달빛 옥상",
+    "clock": "시계 맞춤 잠금 화면",
+    "lock": "잠금 화면",
+    "app": "홈 화면",
+    "phoneIntro": "세 가지 테마의 미리보기 9장. 시계에 맞춘 포즈와 앱 아이콘이 잘 보이는 배경을 담았어요."
   },
   "de": {
     "newTab": "Öffnet in neuem Tab",
@@ -339,7 +384,16 @@
     "classic": "Alltagsmomente",
     "small": "Viel Freiraum",
     "scenes": "Mitten im Leben",
-    "wallIntro": "Vom ersten Licht am Fenster bis zum letzten Stern. Drei Serien mit 30 Desktop-Vorschauen."
+    "wallIntro": "Vom ersten Licht am Fenster bis zum letzten Stern. Drei Serien mit 30 Desktop-Vorschauen.",
+    "phone": "Handy-Hintergründe",
+    "desktop": "Desktop-Hintergründe",
+    "sea": "Küstenbahn",
+    "sakura": "Kirschblüten am Morgen",
+    "moon": "Dach im Mondlicht",
+    "clock": "Motiv für die Uhr",
+    "lock": "Sperrbildschirm",
+    "app": "Home-Bildschirm",
+    "phoneIntro": "Drei Themen mit je drei Vorschauen. Die Posen rahmen die Uhr ein. Ruhige Hintergründe lassen Platz für Apps."
   },
   "fr": {
     "newTab": "Ouvre un nouvel onglet",
@@ -396,6 +450,15 @@
     "classic": "Instants du quotidien",
     "small": "Grands espaces",
     "scenes": "Scènes de vie",
-    "wallIntro": "De la lumière du matin aux étoiles du soir. Trois collections et 30 aperçus pour le bureau."
+    "wallIntro": "De la lumière du matin aux étoiles du soir. Trois collections et 30 aperçus pour le bureau.",
+    "phone": "Fonds pour mobile",
+    "desktop": "Fonds pour ordinateur",
+    "sea": "Train en bord de mer",
+    "sakura": "Cerisiers au matin",
+    "moon": "Toit au clair de lune",
+    "clock": "Écran avec horloge",
+    "lock": "Écran verrouillé",
+    "app": "Écran d’accueil",
+    "phoneIntro": "Neuf aperçus, trois thèmes. Les poses encadrent l’horloge et les fonds épurés laissent de la place aux applications."
   }
 }

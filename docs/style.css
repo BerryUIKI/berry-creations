@@ -146,3 +146,8 @@ nav{flex-wrap:wrap;gap:10px 22px}
 .wall-view img{display:block;width:100%;max-height:calc(95dvh - 144px);object-fit:contain;border-radius:8px}
 .wall-view div{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:center;padding:12px 4px 2px}
 .wall-view button{min-height:44px}
+.phones{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,22px)}
+.phones button{display:flex;flex-direction:column;align-items:center;background:var(--card);color:var(--ink)}
+.phones img{height:clamp(174px,51vw,510px);object-fit:contain;background:var(--purple)}
+.phones span{position:static;background:none;color:inherit;padding:10px 4px;font:600 clamp(12px,1.8vw,16px)/1.35 system-ui;overflow-wrap:anywhere}
+.phones button:nth-child(2) img{background:var(--pink)}
