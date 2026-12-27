@@ -42,6 +42,12 @@ class Gallery(unittest.TestCase):
                     self.assertNotIn('class="versions"', html)
                     self.assertIn(f"/art/{key}-telegram.png", html)
                     self.assertIn(f"/art/chat-{key}.webp", html)
+                if route == "wallpapers/mobile/":
+                    self.assertEqual(html.count('src="/art/wallpapers/'), 9)
+                    self.assertNotIn(".zip", html)
+                    for theme in ("sea", "sakura", "moon"):
+                        for style in ("clock", "lock", "home"):
+                            self.assertIn(f"/art/wallpapers/{theme}-{style}.webp", html)
                 if route == "wallpapers/":
                     self.assertEqual(html.count('src="/art/wallpapers/'), 30)
                     self.assertNotIn(".zip", html)
