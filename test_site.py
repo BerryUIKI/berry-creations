@@ -51,6 +51,10 @@ class Gallery(unittest.TestCase):
                 if route == "wallpapers/":
                     self.assertEqual(html.count('src="/art/wallpapers/'), 30)
                     self.assertNotIn(".zip", html)
+                if route == "stickers/emotions/":
+                    self.assertNotIn('class="actions"', html)
+                    self.assertIn('/art/emotions.jpg', html)
+                    self.assertIn('/art/chat-emotions.webp', html)
                 if route == "stickers/love/":
                     self.assertIn("BerryUIKILoveDiary_NoText_by_BerryUIKI_bot", html)
                     self.assertNotIn("install wechat", html)
