@@ -359,6 +359,90 @@
           "alt": "笑到打滚"
         }
       ]
+    },
+    "hoodie": {
+      "story": "最后一枚硬币，花雨琦终于抓到了那颗爱心。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "在吗？"
+        },
+        {
+          "side": "left",
+          "sticker": 0,
+          "alt": "探头"
+        },
+        {
+          "side": "right",
+          "text": "给我的？"
+        },
+        {
+          "side": "right",
+          "sticker": 1,
+          "alt": "抱着爱心"
+        },
+        {
+          "side": "left",
+          "sticker": 2,
+          "alt": "求抱抱"
+        }
+      ]
+    },
+    "lace": {
+      "story": "花雨琦练了八遍开场白，见面时只递出一朵玫瑰。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "送你一朵花。"
+        },
+        {
+          "side": "left",
+          "sticker": 0,
+          "alt": "送花"
+        },
+        {
+          "side": "right",
+          "text": "给我的？"
+        },
+        {
+          "side": "right",
+          "sticker": 1,
+          "alt": "害羞捂脸"
+        },
+        {
+          "side": "left",
+          "sticker": 2,
+          "alt": "情书"
+        }
+      ]
+    },
+    "devil": {
+      "story": "花雨琦勾勾手指。你真走近了，她倒先红了脸。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "靠近一点？"
+        },
+        {
+          "side": "left",
+          "sticker": 0,
+          "alt": "勾手"
+        },
+        {
+          "side": "right",
+          "text": "好呀！"
+        },
+        {
+          "side": "right",
+          "sticker": 1,
+          "alt": "飞吻"
+        },
+        {
+          "side": "left",
+          "sticker": 2,
+          "alt": "害羞捂脸"
+        }
+      ]
     }
   },
   "zh-hant": {
@@ -719,6 +803,90 @@
           "side": "left",
           "sticker": 2,
           "alt": "笑到打滾"
+        }
+      ]
+    },
+    "hoodie": {
+      "story": "最後一枚硬幣，花雨琦終於抓到了那顆愛心。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "在嗎？"
+        },
+        {
+          "side": "left",
+          "sticker": 0,
+          "alt": "探頭"
+        },
+        {
+          "side": "right",
+          "text": "給我的？"
+        },
+        {
+          "side": "right",
+          "sticker": 1,
+          "alt": "抱著愛心"
+        },
+        {
+          "side": "left",
+          "sticker": 2,
+          "alt": "求抱抱"
+        }
+      ]
+    },
+    "lace": {
+      "story": "花雨琦練了八遍開場白，見面時只遞出一朵玫瑰。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "送你一朵花。"
+        },
+        {
+          "side": "left",
+          "sticker": 0,
+          "alt": "送花"
+        },
+        {
+          "side": "right",
+          "text": "給我的？"
+        },
+        {
+          "side": "right",
+          "sticker": 1,
+          "alt": "害羞捂臉"
+        },
+        {
+          "side": "left",
+          "sticker": 2,
+          "alt": "情書"
+        }
+      ]
+    },
+    "devil": {
+      "story": "花雨琦勾勾手指。你真走近了，她倒先紅了臉。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "靠近一點？"
+        },
+        {
+          "side": "left",
+          "sticker": 0,
+          "alt": "勾手"
+        },
+        {
+          "side": "right",
+          "text": "好呀！"
+        },
+        {
+          "side": "right",
+          "sticker": 1,
+          "alt": "飛吻"
+        },
+        {
+          "side": "left",
+          "sticker": 2,
+          "alt": "害羞捂臉"
         }
       ]
     }
@@ -1083,6 +1251,90 @@
           "alt": "Rolling with laughter"
         }
       ]
+    },
+    "hoodie": {
+      "story": "One last coin and Huayuqi finally wins the heart pillow.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "You there?"
+        },
+        {
+          "side": "left",
+          "sticker": 0,
+          "alt": "Peeking in"
+        },
+        {
+          "side": "right",
+          "text": "For me?"
+        },
+        {
+          "side": "right",
+          "sticker": 1,
+          "alt": "Holding a heart"
+        },
+        {
+          "side": "left",
+          "sticker": 2,
+          "alt": "Open arms"
+        }
+      ]
+    },
+    "lace": {
+      "story": "Eight rehearsals later, Huayuqi lets a single rose do the talking.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "A rose for you."
+        },
+        {
+          "side": "left",
+          "sticker": 0,
+          "alt": "Offering a rose"
+        },
+        {
+          "side": "right",
+          "text": "For me?"
+        },
+        {
+          "side": "right",
+          "sticker": 1,
+          "alt": "Hiding a blush"
+        },
+        {
+          "side": "left",
+          "sticker": 2,
+          "alt": "Love letter"
+        }
+      ]
+    },
+    "devil": {
+      "story": "Huayuqi beckons you closer, then blushes first.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Come closer?"
+        },
+        {
+          "side": "left",
+          "sticker": 0,
+          "alt": "Beckoning"
+        },
+        {
+          "side": "right",
+          "text": "Yes!"
+        },
+        {
+          "side": "right",
+          "sticker": 1,
+          "alt": "Blowing a kiss"
+        },
+        {
+          "side": "left",
+          "sticker": 2,
+          "alt": "Hiding a blush"
+        }
+      ]
     }
   },
   "ja": {
@@ -1443,6 +1695,90 @@
           "side": "left",
           "sticker": 2,
           "alt": "笑い転げる"
+        }
+      ]
+    },
+    "hoodie": {
+      "story": "最後のコインでハートのクッションをゲット。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "いる？"
+        },
+        {
+          "side": "left",
+          "sticker": 0,
+          "alt": "ちらっ"
+        },
+        {
+          "side": "right",
+          "text": "私に？"
+        },
+        {
+          "side": "right",
+          "sticker": 1,
+          "alt": "ハートを抱く"
+        },
+        {
+          "side": "left",
+          "sticker": 2,
+          "alt": "ハグ"
+        }
+      ]
+    },
+    "lace": {
+      "story": "八回も練習したのに、渡せたのはバラ一輪。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "バラをどうぞ。"
+        },
+        {
+          "side": "left",
+          "sticker": 0,
+          "alt": "バラを渡す"
+        },
+        {
+          "side": "right",
+          "text": "私に？"
+        },
+        {
+          "side": "right",
+          "sticker": 1,
+          "alt": "照れて顔を隠す"
+        },
+        {
+          "side": "left",
+          "sticker": 2,
+          "alt": "ラブレター"
+        }
+      ]
+    },
+    "devil": {
+      "story": "手招きした本人が先に赤くなっちゃった。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "もっと近くに来て？"
+        },
+        {
+          "side": "left",
+          "sticker": 0,
+          "alt": "手招き"
+        },
+        {
+          "side": "right",
+          "text": "うん！"
+        },
+        {
+          "side": "right",
+          "sticker": 1,
+          "alt": "投げキス"
+        },
+        {
+          "side": "left",
+          "sticker": 2,
+          "alt": "照れて顔を隠す"
         }
       ]
     }
@@ -1807,6 +2143,90 @@
           "alt": "웃다가 구르기"
         }
       ]
+    },
+    "hoodie": {
+      "story": "마지막 동전으로 하트 쿠션을 뽑았다.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "있어?"
+        },
+        {
+          "side": "left",
+          "sticker": 0,
+          "alt": "빼꼼"
+        },
+        {
+          "side": "right",
+          "text": "나한테?"
+        },
+        {
+          "side": "right",
+          "sticker": 1,
+          "alt": "하트 안기"
+        },
+        {
+          "side": "left",
+          "sticker": 2,
+          "alt": "안아 줘"
+        }
+      ]
+    },
+    "lace": {
+      "story": "여덟 번이나 연습했는데 말 대신 장미 한 송이를 건넸다.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "장미 한 송이 받아."
+        },
+        {
+          "side": "left",
+          "sticker": 0,
+          "alt": "장미 선물"
+        },
+        {
+          "side": "right",
+          "text": "나한테?"
+        },
+        {
+          "side": "right",
+          "sticker": 1,
+          "alt": "부끄러워 얼굴 가리기"
+        },
+        {
+          "side": "left",
+          "sticker": 2,
+          "alt": "연애편지"
+        }
+      ]
+    },
+    "devil": {
+      "story": "가까이 오라더니 먼저 얼굴이 빨개졌다.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "더 가까이 올래?"
+        },
+        {
+          "side": "left",
+          "sticker": 0,
+          "alt": "손짓"
+        },
+        {
+          "side": "right",
+          "text": "응!"
+        },
+        {
+          "side": "right",
+          "sticker": 1,
+          "alt": "손키스"
+        },
+        {
+          "side": "left",
+          "sticker": 2,
+          "alt": "부끄러워 얼굴 가리기"
+        }
+      ]
     }
   },
   "fr": {
@@ -2169,6 +2589,90 @@
           "alt": "Fou rire"
         }
       ]
+    },
+    "hoodie": {
+      "story": "Avec sa dernière pièce, Huayuqi attrape enfin le coussin en forme de cœur.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Tu es là ?"
+        },
+        {
+          "side": "left",
+          "sticker": 0,
+          "alt": "Coucou"
+        },
+        {
+          "side": "right",
+          "text": "Pour moi ?"
+        },
+        {
+          "side": "right",
+          "sticker": 1,
+          "alt": "Un cœur dans les bras"
+        },
+        {
+          "side": "left",
+          "sticker": 2,
+          "alt": "Bras ouverts"
+        }
+      ]
+    },
+    "lace": {
+      "story": "Après huit répétitions, Huayuqi laisse parler une rose.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Une rose pour toi."
+        },
+        {
+          "side": "left",
+          "sticker": 0,
+          "alt": "Une rose offerte"
+        },
+        {
+          "side": "right",
+          "text": "Pour moi ?"
+        },
+        {
+          "side": "right",
+          "sticker": 1,
+          "alt": "Visage caché de timidité"
+        },
+        {
+          "side": "left",
+          "sticker": 2,
+          "alt": "Lettre d’amour"
+        }
+      ]
+    },
+    "devil": {
+      "story": "Huayuqi te fait signe et rougit dès que tu approches.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Tu te rapproches ?"
+        },
+        {
+          "side": "left",
+          "sticker": 0,
+          "alt": "Signe de la main"
+        },
+        {
+          "side": "right",
+          "text": "Oui !"
+        },
+        {
+          "side": "right",
+          "sticker": 1,
+          "alt": "Baiser envoyé"
+        },
+        {
+          "side": "left",
+          "sticker": 2,
+          "alt": "Visage caché de timidité"
+        }
+      ]
     }
   },
   "de": {
@@ -2529,6 +3033,90 @@
           "side": "left",
           "sticker": 2,
           "alt": "Lachanfall"
+        }
+      ]
+    },
+    "hoodie": {
+      "story": "Mit der letzten Münze angelt sich Huayuqi das Herzkissen.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Bist du da?"
+        },
+        {
+          "side": "left",
+          "sticker": 0,
+          "alt": "Hervorlugen"
+        },
+        {
+          "side": "right",
+          "text": "Für mich?"
+        },
+        {
+          "side": "right",
+          "sticker": 1,
+          "alt": "Herz im Arm"
+        },
+        {
+          "side": "left",
+          "sticker": 2,
+          "alt": "Offene Arme"
+        }
+      ]
+    },
+    "lace": {
+      "story": "Achtmal geübt, und dann spricht eine Rose für Huayuqi.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Eine Rose für dich."
+        },
+        {
+          "side": "left",
+          "sticker": 0,
+          "alt": "Eine Rose schenken"
+        },
+        {
+          "side": "right",
+          "text": "Für mich?"
+        },
+        {
+          "side": "right",
+          "sticker": 1,
+          "alt": "Verlegen das Gesicht verstecken"
+        },
+        {
+          "side": "left",
+          "sticker": 2,
+          "alt": "Liebesbrief"
+        }
+      ]
+    },
+    "devil": {
+      "story": "Huayuqi winkt dich näher und wird zuerst rot.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Kommst du näher?"
+        },
+        {
+          "side": "left",
+          "sticker": 0,
+          "alt": "Heranwinken"
+        },
+        {
+          "side": "right",
+          "text": "Ja!"
+        },
+        {
+          "side": "right",
+          "sticker": 1,
+          "alt": "Kusshand"
+        },
+        {
+          "side": "left",
+          "sticker": 2,
+          "alt": "Verlegen das Gesicht verstecken"
         }
       ]
     }

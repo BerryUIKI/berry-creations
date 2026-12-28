@@ -113,3 +113,14 @@ class Gallery(unittest.TestCase):
                     self.assertTrue(any(m.get("text") for m in turns))
                     self.assertTrue(any(m.get("alt") for m in turns))
                 self.assertEqual(sorted(m["sticker"] for m in messages if "sticker" in m), [0, 1, 2])
+
+    def test_three_telegram_albums(self):
+        for lang in build.COPY:
+            index = build.render(lang, "stickers/")
+            for key, slug in (("hoodie", "CatchYourHeart"), ("lace", "RoseDate"), ("devil", "LittleDevil")):
+                html = build.render(lang, f"stickers/{key}/")
+                self.assertIn(f"https://t.me/addstickers/BerryUIKI{slug}_NoText_by_BerryUIKI_bot", html)
+                self.assertIn(f"/art/{key}-telegram.png", html)
+                self.assertNotIn("install wechat", html)
+                self.assertIn(f'/{lang}/stickers/{key}/', index)
+            self.assertEqual(list(build.ALBUMS)[-1], "devil")

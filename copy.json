@@ -64,7 +64,10 @@
     "lock": "普通锁屏",
     "app": "App 主屏",
     "phoneIntro": "三个主题，九张预览。互动锁屏为系统时钟留出位置，主屏保留简洁背景。",
-    "emotions": "花雨琦有点情绪"
+    "emotions": "花雨琦有点情绪",
+    "hoodie": "花雨琦抓住你的心",
+    "lace": "花雨琦的玫瑰约会",
+    "devil": "花雨琦是个色魔"
   },
   "zh-hant": {
     "newTab": "在新分頁開啟",
@@ -131,7 +134,10 @@
     "lock": "一般鎖定畫面",
     "app": "主畫面",
     "phoneIntro": "三個主題，九張預覽。互動鎖定畫面為時鐘留出空間，主畫面保留簡潔背景。",
-    "emotions": "花雨琦有點情緒"
+    "emotions": "花雨琦有點情緒",
+    "hoodie": "花雨琦抓住你的心",
+    "lace": "花雨琦的玫瑰約會",
+    "devil": "花雨琦是個色魔"
   },
   "en": {
     "newTab": "Opens in a new tab",
@@ -198,7 +204,10 @@
     "lock": "Lock screen",
     "app": "Home screen",
     "phoneIntro": "Nine previews across three themes. Pair a pose that frames the clock with a quiet background for your apps.",
-    "emotions": "All the Feels"
+    "emotions": "All the Feels",
+    "hoodie": "Catch Your Heart",
+    "lace": "Rose Date",
+    "devil": "Little Devil"
   },
   "ja": {
     "newTab": "新しいタブで開く",
@@ -265,7 +274,10 @@
     "lock": "ロック画面",
     "app": "ホーム画面",
     "phoneIntro": "3つのテーマで全9枚。時計に合わせたポーズと、アイコンが映えるシンプルな背景を楽しめます。",
-    "emotions": "ちょっとご機嫌ななめ"
+    "emotions": "ちょっとご機嫌ななめ",
+    "hoodie": "ハートをキャッチ",
+    "lace": "バラのデート",
+    "devil": "小悪魔な花雨琦"
   },
   "ko": {
     "newTab": "새 탭에서 열기",
@@ -332,7 +344,10 @@
     "lock": "잠금 화면",
     "app": "홈 화면",
     "phoneIntro": "세 가지 테마의 미리보기 9장. 시계에 맞춘 포즈와 앱 아이콘이 잘 보이는 배경을 담았어요.",
-    "emotions": "오늘 기분은 이래"
+    "emotions": "오늘 기분은 이래",
+    "hoodie": "하트를 잡아라",
+    "lace": "장미 데이트",
+    "devil": "장난꾸러기 꼬마 악마"
   },
   "de": {
     "newTab": "Öffnet in neuem Tab",
@@ -399,7 +414,10 @@
     "lock": "Sperrbildschirm",
     "app": "Home-Bildschirm",
     "phoneIntro": "Drei Themen mit je drei Vorschauen. Die Posen rahmen die Uhr ein. Ruhige Hintergründe lassen Platz für Apps.",
-    "emotions": "Gefühlschaos"
+    "emotions": "Gefühlschaos",
+    "hoodie": "Dein Herz am Haken",
+    "lace": "Ein Date mit Rosen",
+    "devil": "Kleiner Teufel"
   },
   "fr": {
     "newTab": "Ouvre un nouvel onglet",
@@ -466,6 +484,9 @@
     "lock": "Écran verrouillé",
     "app": "Écran d’accueil",
     "phoneIntro": "Neuf aperçus, trois thèmes. Les poses encadrent l’horloge et les fonds épurés laissent de la place aux applications.",
-    "emotions": "Dans tous mes états"
+    "emotions": "Dans tous mes états",
+    "hoodie": "Ton cœur au bout de la pince",
+    "lace": "Rendez-vous en rose",
+    "devil": "Petit diable"
   }
 }
