@@ -10,6 +10,7 @@ COPY = json.loads(Path("copy.json").read_text())
 esc_attr = esc
 PET_REPO = "https://github.com/BerryUIKI/Huayuqi-Pet-Releases"
 ALBUMS = {
+    "hoodie": ("huayuqi", 24), "lace": ("huayuqi", 24),
     "emotions": ("huayuqi", 24),
     "love": ("huayuqi", 24),
     "nowork": ("huayuqi", 24), "spring2027": ("huayuqi", 6),
@@ -17,15 +18,18 @@ ALBUMS = {
     "daily": ("huayuqi", 24), "office": ("huayuqi", 24),
     "code": ("huayuqi", 24), "ai": ("huayuqi", 24),
     "ghost": ("spirit", 24),
+    "devil": ("huayuqi", 24),
 }
 # Populate only with verified WeChat album URLs and matching QR artwork.
 WECHAT = {"daily": 'https://sticker.weixin.qq.com/cgi-bin/mmemoticon-bin/emoticonview?oper=single&t=shop/detail&productid=aL2PCfwK/89qO7sF6/+I+UDhfwEjhec2ZNvdnLLJRd/O1mUqdwZIouvsIAO8jg7xNa51AVndBh70CSegMpELB06Ei+QZtsseUXhTyysG6dNs='}
 WECHAT.update(code="https://w.url.cn/s/ABlAQ8I", office="https://w.url.cn/s/AuuGX7j",
               ai="https://w.url.cn/s/AUfcLoR")
 STORIES = json.loads(Path("stories.json").read_text())
-PLAIN_ONLY = {"emotions": "BerryUIKIEmotions", "love": "BerryUIKILoveDiary", "mood": "BerryUIKIMoodAlbum", "nowork": "BerryUIKINoWork",
+PLAIN_ONLY = {"hoodie": "BerryUIKICatchYourHeart", "lace": "BerryUIKIRoseDate",
+              "devil": "BerryUIKILittleDevil", "emotions": "BerryUIKIEmotions", "love": "BerryUIKILoveDiary", "mood": "BerryUIKIMoodAlbum", "nowork": "BerryUIKINoWork",
               "spring2027": "BerryUIKISpring2027"}
-REPLIES = {"emotions": (6, 11, 19),
+REPLIES = {"hoodie": (13, 5, 12), "lace": (10, 6, 16), "devil": (1, 3, 6),
+           "emotions": (6, 11, 19),
            "love": (3, 14, 20), "nowork": (1, 9, 21), "spring2027": (2, 4, 6),
            "daily": (17, 19, 24), "office": (3, 18, 22), "code": (2, 5, 22),
            "ai": (7, 16, 24), "mood": (3, 23, 24), "ghost": (1, 14, 12)}
@@ -54,6 +58,7 @@ def badge(key):
     # Actual gallery launch dates, in UTC. The browser expires labels without a rebuild.
     launched = dict.fromkeys(MULTILINGUAL, "2026-12-26")
     launched.update(mood="2026-12-26", nowork="2026-12-26", spring2027="2026-12-26", love="2026-12-27", emotions="2026-12-27")
+    launched.update(dict.fromkeys(("hoodie", "lace", "devil"), "2026-12-28"))
     return f'<span class="fresh" hidden data-launched="{launched[key]}">NEW</span>' if key in launched else ""
 
 
