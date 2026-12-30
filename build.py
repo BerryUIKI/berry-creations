@@ -9,7 +9,18 @@ LANGS = json.loads(Path("locales.json").read_text())["locales"]
 COPY = json.loads(Path("copy.json").read_text())
 esc_attr = esc
 PET_REPO = "https://github.com/BerryUIKI/Huayuqi-Pet-Releases"
+ADDITIONS = {
+    "fortune": ("huayuqi", 24), "moo-talk": ("berrymoo", 24),
+    "kitten-scenes": ("kitten", 24), "red-packets": ("dollarhua", 24),
+    "spring-show": ("huayuqi", 24), "moo-plush": ("berrymoo", 24),
+    "requirements": ("huayuqi", 24), "moo-pixel": ("berrymoo", 24),
+    "kitten-motion": ("kitten", 24), "workday": ("huayuqi", 24),
+    "moo-ink": ("berrymoo", 24), "moo-loop": ("berrymoo", 24),
+    "revision": ("spirit", 24), "overtime": ("spirit", 24),
+    "reactions": ("spirit", 4),
+}
 ALBUMS = {
+    **ADDITIONS,
     "hoodie": ("huayuqi", 24), "lace": ("huayuqi", 24),
     "emotions": ("huayuqi", 24),
     "love": ("huayuqi", 24),
@@ -25,7 +36,7 @@ WECHAT = {"daily": 'https://sticker.weixin.qq.com/cgi-bin/mmemoticon-bin/emotico
 WECHAT.update(code="https://w.url.cn/s/ABlAQ8I", office="https://w.url.cn/s/AuuGX7j",
               ai="https://w.url.cn/s/AUfcLoR")
 STORIES = json.loads(Path("stories.json").read_text())
-PLAIN_ONLY = {"hoodie": "BerryUIKICatchYourHeart", "lace": "BerryUIKIRoseDate",
+PLAIN_ONLY = {"fortune": "BerryUIKIFortuneDiary", "hoodie": "BerryUIKICatchYourHeart", "lace": "BerryUIKIRoseDate",
               "devil": "BerryUIKILittleDevil", "emotions": "BerryUIKIEmotions", "love": "BerryUIKILoveDiary", "mood": "BerryUIKIMoodAlbum", "nowork": "BerryUIKINoWork",
               "spring2027": "BerryUIKISpring2027"}
 REPLIES = {"hoodie": (13, 5, 12), "lace": (10, 6, 16), "devil": (1, 3, 6),
@@ -35,6 +46,7 @@ REPLIES = {"hoodie": (13, 5, 12), "lace": (10, 6, 16), "devil": (1, 3, 6),
            "ai": (7, 16, 24), "mood": (3, 23, 24), "ghost": (1, 14, 12)}
 MULTILINGUAL = {"daily": "HuayuqiDaily", "office": "PixelOffice", "code": "BerryUIKICodeMode", "ai": "BerryUIKIAILab"}
 GALLERY_ROUTES = ["", "wallpapers/", "wallpapers/mobile/", "pets/huayuqi/", "characters/huayuqi/", "characters/dollarhua/", "characters/spirit/"]
+GALLERY_ROUTES.extend(["characters/berrymoo/", "characters/kitten/"])
 GALLERY_ROUTES.extend(f"stickers/{key}/" for key in ALBUMS)
 
 
@@ -59,6 +71,7 @@ def badge(key):
     launched = dict.fromkeys(MULTILINGUAL, "2026-12-26")
     launched.update(mood="2026-12-26", nowork="2026-12-26", spring2027="2026-12-26", love="2026-12-27", emotions="2026-12-27")
     launched.update(dict.fromkeys(("hoodie", "lace", "devil"), "2026-12-28"))
+    launched.update(dict.fromkeys(ADDITIONS, "2026-12-30"))
     return f'<span class="fresh" hidden data-launched="{launched[key]}">NEW</span>' if key in launched else ""
 
 
@@ -137,10 +150,6 @@ def render(locale, route):
 <details><summary>Codex · {g['install']}</summary><p id="pet-prompt">{g['prompt']}</p>
 <button type="button" data-copy-prompt hidden>⧉ Codex</button></details>
 <a class="album-link" href="https://learn.chatgpt.com/docs/pets" {new_tab}>OpenAI · Pets ↗</a>"""
-    elif route == "characters/dollarhua/":
-        title = g["dollarhua"]
-        content = f"""<section class="pet-stage"><img class="profile" src="/art/dollarhua.jpg" alt="DollarHua">
-<div><p>{g['bio']}</p><a class="btn" href="{root}characters/">← {g['characters']}</a></div></section>"""
     elif route.startswith("stickers/") and route != "stickers/":
         key = route.split("/")[1]
         character, count = ALBUMS[key]
@@ -187,6 +196,7 @@ def render(locale, route):
                         content += f'<a href="{root}stickers/{key}/{choice}/#preview">{name}</a>'
                 content += '</details>'
             content += notice
+        poster_height = {6: 1064, 4: 514}.get(count, 1745)
         social = f"""<meta property="og:type" content="website">
 <meta property="og:title" content="{title} · BerryUIKI">
 <meta property="og:url" content="{SITE}{root}{route}">
@@ -206,7 +216,7 @@ def render(locale, route):
   <form method="dialog"><button autofocus>× {g['closePreview']}</button></form>
   <div class="poster-scroll" tabindex="0"></div>
 </dialog>
-<img class="studio-poster" width="1080" height="{1064 if key == 'spring2027' else 1745}" src="{media}{art}.jpg" alt="{title} · {count} {g['stickers']}">
+<img class="studio-poster" width="1080" height="{poster_height}" src="{media}{art}.jpg" alt="{title} · {count} {g['stickers']}">
 <p>© BerryUIKI</p>"""
         sheet = key + "-wx" if wx else art
         content += f'<h2>{g["chats"]}</h2><div class="chats">'
@@ -235,7 +245,7 @@ def render(locale, route):
         selected = route.split("/")[1] if route.startswith("characters/") and route != "characters/" else "all"
         title = g[selected] if selected != "all" else g["stickers"]
         filters = []
-        for name in ("all", "huayuqi", "spirit"):
+        for name in ("all", "huayuqi", "dollarhua", "berrymoo", "kitten", "spirit"):
             href = root + "stickers/" if name == "all" else root + f"characters/{name}/"
             current = ' aria-current="page"' if selected == name else ""
             filters.append(f'<a href="{href}"{current}>{g[name]}</a>')
@@ -250,9 +260,12 @@ def render(locale, route):
 <strong>{badge(key)}{g[key]} ↗</strong><small>{g[character]} · {count}</small></a>""")
         content = f'<div class="studio-tabs">{"".join(filters)}</div><div class="studio-grid">{"".join(cards)}</div>'
 
+        if selected == "dollarhua":
+            content = (f'<section class="pet-stage"><img class="profile" src="/art/dollarhua.jpg" alt="DollarHua">'
+                       f'<div><p>{g["bio"]}</p><a class="btn" href="{root}characters/">← {g["characters"]}</a></div></section>' + content)
         if route in ("", "characters/"):
             title = g["home"] if not route else g["characters"]
-            figures = "".join(f'<a class="figure {name}" href="{root}characters/{name}/"><span class="face"></span>{g[name]} →</a>' for name in (("huayuqi","dollarhua","spirit") if route else ("huayuqi","dollarhua")))
+            figures = "".join(f'<a class="figure {name}" href="{root}characters/{name}/"><span class="face"></span>{g[name]} →</a>' for name in (("huayuqi","dollarhua","berrymoo","kitten","spirit") if route else ("huayuqi","dollarhua","berrymoo","kitten")))
             content = f'<div class="figures">{figures}</div>' + f'<h2>{g["stickers"]} <a href="{root}stickers/">{g["all"]} →</a></h2><div class="studio-grid">{"".join(cards)}</div>'
     if not route:
         heading = f"""<section class="hero">
