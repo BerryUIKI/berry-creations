@@ -443,6 +443,426 @@
           "alt": "害羞捂脸"
         }
       ]
+    },
+    "moo-talk": {
+      "story": "早呀！小牛已经替你把今天的第一条消息打好了。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "醒了吗？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "早呀"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "收到"
+        },
+        {
+          "side": "right",
+          "text": "早餐给你留好了。"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "好哒"
+        }
+      ]
+    },
+    "moo-ink": {
+      "story": "不用打字，点点头就知道小牛答应了。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "醒了吗？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "早呀"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "收到"
+        },
+        {
+          "side": "right",
+          "text": "早餐给你留好了。"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "好哒"
+        }
+      ]
+    },
+    "moo-plush": {
+      "story": "把今天欠你的抱抱，缝进一只毛绒小牛。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "醒了吗？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "早呀"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "收到"
+        },
+        {
+          "side": "right",
+          "text": "早餐给你留好了。"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "好哒"
+        }
+      ]
+    },
+    "moo-pixel": {
+      "story": "小牛从网页跳进聊天框，还带着一杯奶茶。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "醒了吗？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "早呀"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "收到"
+        },
+        {
+          "side": "right",
+          "text": "早餐给你留好了。"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "好哒"
+        }
+      ]
+    },
+    "moo-loop": {
+      "story": "挥手、敬礼、鞠躬，一口气打完三个招呼。动态版静帧预览。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "早上好！"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "挥手"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "敬礼"
+        },
+        {
+          "side": "right",
+          "text": "今天也拜托啦。"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "鞠躬"
+        }
+      ]
+    },
+    "kitten-scenes": {
+      "story": "小猫今天的日程排满了，第一件事是给你点赞。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "准备好登场了吗？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "点赞"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "闪亮登场"
+        },
+        {
+          "side": "right",
+          "text": "我还有句话！"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "举爪发言"
+        }
+      ]
+    },
+    "kitten-motion": {
+      "story": "先从纸箱探头，再举爪发言。动态版静帧预览。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "准备好登场了吗？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "点赞"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "闪亮登场"
+        },
+        {
+          "side": "right",
+          "text": "我还有句话！"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "举爪发言"
+        }
+      ]
+    },
+    "fortune": {
+      "story": "工资刚到账，购物车就醒了。月底还有泡面陪我。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "今天发工资？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "等工资"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "到账了"
+        },
+        {
+          "side": "right",
+          "text": "先存起来！"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "抱紧工资"
+        }
+      ]
+    },
+    "spring-show": {
+      "story": "拎着小羊包回家，堵在路上也不耽误抢红包。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "过年好呀！"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "拜年"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "羊年大吉"
+        },
+        {
+          "side": "right",
+          "text": "也祝你发大财！"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "恭喜发财"
+        }
+      ]
+    },
+    "workday": {
+      "story": "闹钟响了三遍，花雨琦还想再睡五分钟。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "几点到了？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "早安"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "再睡五分钟"
+        },
+        {
+          "side": "right",
+          "text": "已经出门啦！"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "在路上"
+        }
+      ]
+    },
+    "requirements": {
+      "story": "说好只改一个小地方，需求清单却滚出了会议室。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "又来新需求了？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "有个需求"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "很简单"
+        },
+        {
+          "side": "right",
+          "text": "真的就一点点！"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "改个小地方"
+        }
+      ]
+    },
+    "red-packets": {
+      "story": "花有财只抢到一分钱。她说，一分也是爱！",
+      "messages": [
+        {
+          "side": "left",
+          "text": "过年好呀！"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "拜年"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "羊年大吉"
+        },
+        {
+          "side": "right",
+          "text": "也祝你发大财！"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "恭喜发财"
+        }
+      ]
+    },
+    "revision": {
+      "story": "两个紫色到底差在哪？小幽灵已经盯了半小时。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "看完需求了吗？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "收到需求"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "看不懂"
+        },
+        {
+          "side": "right",
+          "text": "有没有参考图？"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "找参考"
+        }
+      ]
+    },
+    "overtime": {
+      "story": "熬到天亮，群里终于回了句「还是第一版吧」。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "还要再改吗？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "不用造火箭"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "调整厚度"
+        },
+        {
+          "side": "right",
+          "text": "好，最后一版。"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "笑着流泪"
+        }
+      ]
+    },
+    "reactions": {
+      "story": "从「在吗」到淡定喝茶，小幽灵只用了四张表情。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "有空吗？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "在吗"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "疯狂敲字"
+        },
+        {
+          "side": "right",
+          "text": "消息怎么这么长……"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "心在下雨"
+        }
+      ]
     }
   },
   "zh-hant": {
@@ -887,6 +1307,426 @@
           "side": "left",
           "sticker": 2,
           "alt": "害羞捂臉"
+        }
+      ]
+    },
+    "moo-talk": {
+      "story": "早呀！小牛已經替你把今天的第一則訊息打好了。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "醒了嗎？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "早呀"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "收到"
+        },
+        {
+          "side": "right",
+          "text": "早餐幫你留好了。"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "好喔"
+        }
+      ]
+    },
+    "moo-ink": {
+      "story": "不用打字，點點頭就知道小牛答應了。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "醒了嗎？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "早呀"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "收到"
+        },
+        {
+          "side": "right",
+          "text": "早餐幫你留好了。"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "好喔"
+        }
+      ]
+    },
+    "moo-plush": {
+      "story": "把今天欠你的抱抱，縫進一隻毛絨小牛。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "醒了嗎？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "早呀"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "收到"
+        },
+        {
+          "side": "right",
+          "text": "早餐幫你留好了。"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "好喔"
+        }
+      ]
+    },
+    "moo-pixel": {
+      "story": "小牛從網頁跳進聊天室，還帶著一杯奶茶。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "醒了嗎？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "早呀"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "收到"
+        },
+        {
+          "side": "right",
+          "text": "早餐幫你留好了。"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "好喔"
+        }
+      ]
+    },
+    "moo-loop": {
+      "story": "揮手、敬禮、鞠躬，一口氣打完三個招呼。動態版靜態預覽。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "早安！"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "揮手"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "敬禮"
+        },
+        {
+          "side": "right",
+          "text": "今天也拜託啦。"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "鞠躬"
+        }
+      ]
+    },
+    "kitten-scenes": {
+      "story": "小貓今天的行程排滿了，第一件事是給你按讚。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "準備好登場了嗎？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "按讚"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "閃亮登場"
+        },
+        {
+          "side": "right",
+          "text": "我還有句話！"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "舉爪發言"
+        }
+      ]
+    },
+    "kitten-motion": {
+      "story": "先從紙箱探頭，再舉爪發言。動態版靜態預覽。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "準備好登場了嗎？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "按讚"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "閃亮登場"
+        },
+        {
+          "side": "right",
+          "text": "我還有句話！"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "舉爪發言"
+        }
+      ]
+    },
+    "fortune": {
+      "story": "薪水剛入帳，購物車就醒了。月底還有泡麵陪我。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "今天發薪？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "等薪水"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "入帳了"
+        },
+        {
+          "side": "right",
+          "text": "先存起來！"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "抱緊薪水"
+        }
+      ]
+    },
+    "spring-show": {
+      "story": "拎著小羊包回家，塞車也不耽誤搶紅包。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "新年好！"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "拜年"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "羊年大吉"
+        },
+        {
+          "side": "right",
+          "text": "也祝你發大財！"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "恭喜發財"
+        }
+      ]
+    },
+    "workday": {
+      "story": "鬧鐘響了三遍，花雨琦還想再睡五分鐘。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "幾點到？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "早安"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "再睡五分鐘"
+        },
+        {
+          "side": "right",
+          "text": "已經出門啦！"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "在路上"
+        }
+      ]
+    },
+    "requirements": {
+      "story": "說好只改一個小地方，需求清單卻滾出了會議室。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "又有新需求？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "有個需求"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "很簡單"
+        },
+        {
+          "side": "right",
+          "text": "真的就一點點！"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "改個小地方"
+        }
+      ]
+    },
+    "red-packets": {
+      "story": "花有財只搶到一分錢。她說，一分也是愛！",
+      "messages": [
+        {
+          "side": "left",
+          "text": "新年好！"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "拜年"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "羊年大吉"
+        },
+        {
+          "side": "right",
+          "text": "也祝你發大財！"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "恭喜發財"
+        }
+      ]
+    },
+    "revision": {
+      "story": "兩個紫色到底差在哪？小幽靈已經盯了半小時。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "看完需求了嗎？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "收到需求"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "看不懂"
+        },
+        {
+          "side": "right",
+          "text": "有參考圖嗎？"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "找參考"
+        }
+      ]
+    },
+    "overtime": {
+      "story": "熬到天亮，群裡終於回了句「還是第一版吧」。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "還要改嗎？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "不用造火箭"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "調整厚度"
+        },
+        {
+          "side": "right",
+          "text": "好，最後一版。"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "笑著流淚"
+        }
+      ]
+    },
+    "reactions": {
+      "story": "從「在嗎」到淡定喝茶，小幽靈只用了四張表情。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "有空嗎？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "在嗎"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "瘋狂打字"
+        },
+        {
+          "side": "right",
+          "text": "訊息怎麼這麼長……"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "心在下雨"
         }
       ]
     }
@@ -1335,6 +2175,426 @@
           "alt": "Hiding a blush"
         }
       ]
+    },
+    "moo-talk": {
+      "story": "BerryMoo has already typed your first good morning.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Awake yet?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Morning"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Got it"
+        },
+        {
+          "side": "right",
+          "text": "I saved you breakfast."
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Okay"
+        }
+      ]
+    },
+    "moo-ink": {
+      "story": "One little nod from BerryMoo means yes.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Awake yet?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Morning"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Got it"
+        },
+        {
+          "side": "right",
+          "text": "I saved you breakfast."
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Okay"
+        }
+      ]
+    },
+    "moo-plush": {
+      "story": "A hug stitched into a little plush calf.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Awake yet?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Morning"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Got it"
+        },
+        {
+          "side": "right",
+          "text": "I saved you breakfast."
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Okay"
+        }
+      ]
+    },
+    "moo-pixel": {
+      "story": "BerryMoo hops from the page into chat, milk tea in hoof.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Awake yet?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Morning"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Got it"
+        },
+        {
+          "side": "right",
+          "text": "I saved you breakfast."
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Okay"
+        }
+      ]
+    },
+    "moo-loop": {
+      "story": "A wave, a salute and a bow. Still previews of the animated set.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Good morning!"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Wave"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Salute"
+        },
+        {
+          "side": "right",
+          "text": "Counting on you today."
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Bow"
+        }
+      ]
+    },
+    "kitten-scenes": {
+      "story": "First on a packed kitten calendar is giving you a thumbs-up.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Ready for the stage?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Thumbs up"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Grand entrance"
+        },
+        {
+          "side": "right",
+          "text": "One more thing!"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Paw raised"
+        }
+      ]
+    },
+    "kitten-motion": {
+      "story": "Out of the box, paw in the air. Still previews of the animated set.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Ready for the stage?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Thumbs up"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Grand entrance"
+        },
+        {
+          "side": "right",
+          "text": "One more thing!"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Paw raised"
+        }
+      ]
+    },
+    "fortune": {
+      "story": "Payday wakes the shopping cart. By month’s end it’s instant noodles.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Payday?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Waiting for pay"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Deposit received"
+        },
+        {
+          "side": "right",
+          "text": "Saving this one!"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Hugging the money"
+        }
+      ]
+    },
+    "spring-show": {
+      "story": "A sheep-shaped bag, a traffic jam and a race for red envelopes.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Happy New Year!"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "New Year greeting"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Lucky Year of the Goat"
+        },
+        {
+          "side": "right",
+          "text": "Wishing you prosperity too!"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Good fortune"
+        }
+      ]
+    },
+    "workday": {
+      "story": "Three alarms later, Huayuqi still wants five more minutes.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "What time will you be here?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Good morning"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Five more minutes"
+        },
+        {
+          "side": "right",
+          "text": "On my way!"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "On the road"
+        }
+      ]
+    },
+    "requirements": {
+      "story": "One tiny change, and the list rolls out of the meeting room.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Another request?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "New request"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Very easy"
+        },
+        {
+          "side": "right",
+          "text": "Just a tiny one!"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Small change"
+        }
+      ]
+    },
+    "red-packets": {
+      "story": "DollarHua got one tiny coin. Even a penny counts as love!",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Happy New Year!"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "New Year greeting"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Lucky Year of the Goat"
+        },
+        {
+          "side": "right",
+          "text": "Wishing you prosperity too!"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Good fortune"
+        }
+      ]
+    },
+    "revision": {
+      "story": "Two shades of purple. Little Ghost has been staring for half an hour.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Read the brief?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Brief received"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Confused"
+        },
+        {
+          "side": "right",
+          "text": "Any references?"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Asking for examples"
+        }
+      ]
+    },
+    "overtime": {
+      "story": "At dawn the chat finally lights up. “Let’s use the first one.”",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Another revision?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "It’s not rocket science"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Adjusting thickness"
+        },
+        {
+          "side": "right",
+          "text": "Fine. Last one."
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Smiling through tears"
+        }
+      ]
+    },
+    "reactions": {
+      "story": "From “You there?” to a quiet cup of tea in four stickers.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Got a minute?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "You there?"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Typing furiously"
+        },
+        {
+          "side": "right",
+          "text": "That’s a long message…"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Rainy mood"
+        }
+      ]
     }
   },
   "ja": {
@@ -1779,6 +3039,426 @@
           "side": "left",
           "sticker": 2,
           "alt": "照れて顔を隠す"
+        }
+      ]
+    },
+    "moo-talk": {
+      "story": "朝のひと言は子牛が先に打ってくれた。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "起きた？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "おはよう"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "了解"
+        },
+        {
+          "side": "right",
+          "text": "朝ごはん取ってあるよ。"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "はーい"
+        }
+      ]
+    },
+    "moo-ink": {
+      "story": "子牛がこくりとうなずいたら、いいよの合図。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "起きた？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "おはよう"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "了解"
+        },
+        {
+          "side": "right",
+          "text": "朝ごはん取ってあるよ。"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "はーい"
+        }
+      ]
+    },
+    "moo-plush": {
+      "story": "今日のハグをぬいぐるみに縫い込んだよ。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "起きた？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "おはよう"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "了解"
+        },
+        {
+          "side": "right",
+          "text": "朝ごはん取ってあるよ。"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "はーい"
+        }
+      ]
+    },
+    "moo-pixel": {
+      "story": "ミルクティーを手に、ページからチャットへ。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "起きた？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "おはよう"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "了解"
+        },
+        {
+          "side": "right",
+          "text": "朝ごはん取ってあるよ。"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "はーい"
+        }
+      ]
+    },
+    "moo-loop": {
+      "story": "手を振って、敬礼して、お辞儀。動くスタンプの静止画プレビュー。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "おはよう！"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "手を振る"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "敬礼"
+        },
+        {
+          "side": "right",
+          "text": "今日もよろしく。"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "お辞儀"
+        }
+      ]
+    },
+    "kitten-scenes": {
+      "story": "忙しい子ねこの最初の仕事は、君へのいいね。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "出番だよ！"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "いいね"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "登場"
+        },
+        {
+          "side": "right",
+          "text": "もうひとこと！"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "挙手"
+        }
+      ]
+    },
+    "kitten-motion": {
+      "story": "箱から顔を出して挙手。動くスタンプの静止画プレビュー。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "出番だよ！"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "いいね"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "登場"
+        },
+        {
+          "side": "right",
+          "text": "もうひとこと！"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "挙手"
+        }
+      ]
+    },
+    "fortune": {
+      "story": "給料日に目覚めるカート。月末はカップ麺。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "給料日？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "給料待ち"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "入金"
+        },
+        {
+          "side": "right",
+          "text": "貯金しよう！"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "給料を抱く"
+        }
+      ]
+    },
+    "spring-show": {
+      "story": "羊のバッグで帰省中。渋滞でもお年玉は逃さない。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "あけましておめでとう！"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "新年の挨拶"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "未年の幸運"
+        },
+        {
+          "side": "right",
+          "text": "お互い福が来ますように！"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "金運祈願"
+        }
+      ]
+    },
+    "workday": {
+      "story": "目覚ましは三度目。あと五分だけ。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "何時に着く？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "おはよう"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "あと五分"
+        },
+        {
+          "side": "right",
+          "text": "もう向かってる！"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "移動中"
+        }
+      ]
+    },
+    "requirements": {
+      "story": "小さな修正ひとつのはずが、要望リストは会議室の外まで。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "また要望？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "お願い"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "簡単"
+        },
+        {
+          "side": "right",
+          "text": "ほんの少しだけ！"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "少し修正"
+        }
+      ]
+    },
+    "red-packets": {
+      "story": "お年玉はたった一銭。それでも愛は愛！",
+      "messages": [
+        {
+          "side": "left",
+          "text": "あけましておめでとう！"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "新年の挨拶"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "未年の幸運"
+        },
+        {
+          "side": "right",
+          "text": "お互い福が来ますように！"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "金運祈願"
+        }
+      ]
+    },
+    "revision": {
+      "story": "紫が二色。違いを探してもう三十分。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "依頼読んだ？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "受領"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "困惑"
+        },
+        {
+          "side": "right",
+          "text": "参考ある？"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "参考を求める"
+        }
+      ]
+    },
+    "overtime": {
+      "story": "徹夜明けに届いた返事は「やっぱり初稿で」。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "また修正？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "ロケットじゃない"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "厚み調整"
+        },
+        {
+          "side": "right",
+          "text": "これで最後だよ。"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "泣き笑い"
+        }
+      ]
+    },
+    "reactions": {
+      "story": "「いる？」からお茶の時間まで、四つの表情。",
+      "messages": [
+        {
+          "side": "left",
+          "text": "暇？"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "いる？"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "高速入力"
+        },
+        {
+          "side": "right",
+          "text": "長いメッセージだね…"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "心は雨"
         }
       ]
     }
@@ -2227,6 +3907,426 @@
           "alt": "부끄러워 얼굴 가리기"
         }
       ]
+    },
+    "moo-talk": {
+      "story": "첫 아침 인사는 아기 소가 미리 써 뒀어요.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "일어났어?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "좋은 아침"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "확인"
+        },
+        {
+          "side": "right",
+          "text": "아침 남겨 뒀어."
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "좋아"
+        }
+      ]
+    },
+    "moo-ink": {
+      "story": "아기 소가 끄덕이면 좋다는 뜻이에요.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "일어났어?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "좋은 아침"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "확인"
+        },
+        {
+          "side": "right",
+          "text": "아침 남겨 뒀어."
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "좋아"
+        }
+      ]
+    },
+    "moo-plush": {
+      "story": "오늘 못 해 준 포옹을 인형에 담았어요.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "일어났어?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "좋은 아침"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "확인"
+        },
+        {
+          "side": "right",
+          "text": "아침 남겨 뒀어."
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "좋아"
+        }
+      ]
+    },
+    "moo-pixel": {
+      "story": "밀크티를 들고 웹에서 채팅창으로 폴짝!",
+      "messages": [
+        {
+          "side": "left",
+          "text": "일어났어?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "좋은 아침"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "확인"
+        },
+        {
+          "side": "right",
+          "text": "아침 남겨 뒀어."
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "좋아"
+        }
+      ]
+    },
+    "moo-loop": {
+      "story": "손 흔들고 경례하고 꾸벅! 움직이는 스티커의 정지 화면입니다.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "안녕!"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "손 흔들기"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "경례"
+        },
+        {
+          "side": "right",
+          "text": "오늘도 잘 부탁해."
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "인사"
+        }
+      ]
+    },
+    "kitten-scenes": {
+      "story": "바쁜 고양이의 첫 일정은 너에게 좋아요 보내기.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "준비됐어?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "좋아요"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "등장"
+        },
+        {
+          "side": "right",
+          "text": "한마디만 더!"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "손들기"
+        }
+      ]
+    },
+    "kitten-motion": {
+      "story": "상자에서 빼꼼, 앞발 번쩍! 움직이는 스티커의 정지 화면입니다.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "준비됐어?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "좋아요"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "등장"
+        },
+        {
+          "side": "right",
+          "text": "한마디만 더!"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "손들기"
+        }
+      ]
+    },
+    "fortune": {
+      "story": "월급날 장바구니가 깨어나고 월말엔 컵라면만 남아요.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "월급날?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "월급 기다림"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "입금"
+        },
+        {
+          "side": "right",
+          "text": "저금하자!"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "월급 꼭 안기"
+        }
+      ]
+    },
+    "spring-show": {
+      "story": "양 가방 들고 고향 가는 길, 차가 막혀도 세뱃돈은 챙겨요.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "새해 복 많이 받아!"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "새해 인사"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "양의 해 행운"
+        },
+        {
+          "side": "right",
+          "text": "너도 부자 돼!"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "재물복"
+        }
+      ]
+    },
+    "workday": {
+      "story": "알람이 세 번 울려도 딱 5분만 더!",
+      "messages": [
+        {
+          "side": "left",
+          "text": "언제 와?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "좋은 아침"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "5분만 더"
+        },
+        {
+          "side": "right",
+          "text": "가고 있어!"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "가는 중"
+        }
+      ]
+    },
+    "requirements": {
+      "story": "하나만 고치자더니 요구 사항이 회의실 밖까지 이어져요.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "또 요청이야?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "요청"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "간단해요"
+        },
+        {
+          "side": "right",
+          "text": "딱 하나만!"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "작은 수정"
+        }
+      ]
+    },
+    "red-packets": {
+      "story": "세뱃돈이 한 푼이어도 사랑은 사랑!",
+      "messages": [
+        {
+          "side": "left",
+          "text": "새해 복 많이 받아!"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "새해 인사"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "양의 해 행운"
+        },
+        {
+          "side": "right",
+          "text": "너도 부자 돼!"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "재물복"
+        }
+      ]
+    },
+    "revision": {
+      "story": "두 보라색의 차이를 찾은 지 벌써 30분.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "요청 봤어?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "접수"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "혼란"
+        },
+        {
+          "side": "right",
+          "text": "예시 있어?"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "예시 요청"
+        }
+      ]
+    },
+    "overtime": {
+      "story": "밤을 새우고 받은 답장. “역시 첫 번째로 가죠.”",
+      "messages": [
+        {
+          "side": "left",
+          "text": "또 수정해?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "로켓도 아닌데"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "두께 조절"
+        },
+        {
+          "side": "right",
+          "text": "진짜 마지막이야."
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "웃으며 울기"
+        }
+      ]
+    },
+    "reactions": {
+      "story": "“있어?”부터 느긋한 차 한 잔까지 네 가지 표정.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "시간 있어?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "있어?"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "폭풍 타자"
+        },
+        {
+          "side": "right",
+          "text": "메시지가 길다…"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "마음에 비"
+        }
+      ]
     }
   },
   "fr": {
@@ -2673,6 +4773,426 @@
           "alt": "Visage caché de timidité"
         }
       ]
+    },
+    "moo-talk": {
+      "story": "BerryMoo a déjà tapé ton premier bonjour.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Debout ?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Bonjour"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Bien reçu"
+        },
+        {
+          "side": "right",
+          "text": "Ton petit-déjeuner est prêt."
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "D’accord"
+        }
+      ]
+    },
+    "moo-ink": {
+      "story": "Un petit signe de tête de BerryMoo veut dire oui.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Debout ?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Bonjour"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Bien reçu"
+        },
+        {
+          "side": "right",
+          "text": "Ton petit-déjeuner est prêt."
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "D’accord"
+        }
+      ]
+    },
+    "moo-plush": {
+      "story": "Un câlin cousu dans un petit veau en peluche.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Debout ?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Bonjour"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Bien reçu"
+        },
+        {
+          "side": "right",
+          "text": "Ton petit-déjeuner est prêt."
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "D’accord"
+        }
+      ]
+    },
+    "moo-pixel": {
+      "story": "BerryMoo saute de la page au chat, un thé au lait à la main.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Debout ?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Bonjour"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Bien reçu"
+        },
+        {
+          "side": "right",
+          "text": "Ton petit-déjeuner est prêt."
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "D’accord"
+        }
+      ]
+    },
+    "moo-loop": {
+      "story": "Un coucou, un salut et une révérence. Aperçu fixe de la série animée.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Bonjour !"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Coucou"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Salut"
+        },
+        {
+          "side": "right",
+          "text": "Je compte sur toi."
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Révérence"
+        }
+      ]
+    },
+    "kitten-scenes": {
+      "story": "Première mission du chaton débordé, te donner un pouce en l’air.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Prêt pour la scène ?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Pouce levé"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Entrée en scène"
+        },
+        {
+          "side": "right",
+          "text": "Encore un mot !"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Patte levée"
+        }
+      ]
+    },
+    "kitten-motion": {
+      "story": "Une tête sort du carton, une patte se lève. Aperçu fixe de la série animée.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Prêt pour la scène ?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Pouce levé"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Entrée en scène"
+        },
+        {
+          "side": "right",
+          "text": "Encore un mot !"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Patte levée"
+        }
+      ]
+    },
+    "fortune": {
+      "story": "Le panier se réveille le jour de paie. En fin de mois, place aux nouilles.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Jour de paie ?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Attente du salaire"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Virement reçu"
+        },
+        {
+          "side": "right",
+          "text": "Je mets ça de côté !"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Argent serré contre soi"
+        }
+      ]
+    },
+    "spring-show": {
+      "story": "Même dans les bouchons, le sac mouton est prêt pour les enveloppes rouges.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Bonne année !"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Vœux du Nouvel An"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Année de la Chèvre"
+        },
+        {
+          "side": "right",
+          "text": "À toi aussi, plein de bonheur !"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Prospérité"
+        }
+      ]
+    },
+    "workday": {
+      "story": "Troisième sonnerie. Encore cinq minutes !",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Tu arrives quand ?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Bonjour"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Encore cinq minutes"
+        },
+        {
+          "side": "right",
+          "text": "Je suis en route !"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "En chemin"
+        }
+      ]
+    },
+    "requirements": {
+      "story": "Une petite retouche, et la liste déborde déjà dans le couloir.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Une autre demande ?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Demande"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Facile"
+        },
+        {
+          "side": "right",
+          "text": "Toute petite !"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Petite modification"
+        }
+      ]
+    },
+    "red-packets": {
+      "story": "Un seul centime dans l’enveloppe. C’est aussi de l’amour !",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Bonne année !"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Vœux du Nouvel An"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Année de la Chèvre"
+        },
+        {
+          "side": "right",
+          "text": "À toi aussi, plein de bonheur !"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Prospérité"
+        }
+      ]
+    },
+    "revision": {
+      "story": "Deux violets. Voilà une demi-heure que Petit Fantôme cherche la différence.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Tu as lu le brief ?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Brief reçu"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Perplexe"
+        },
+        {
+          "side": "right",
+          "text": "Des exemples ?"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Recherche de références"
+        }
+      ]
+    },
+    "overtime": {
+      "story": "À l’aube, la réponse arrive enfin. « On reprend la première version. »",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Encore une retouche ?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Pas une fusée"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Ajuster l’épaisseur"
+        },
+        {
+          "side": "right",
+          "text": "Bon, la dernière."
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Sourire en larmes"
+        }
+      ]
+    },
+    "reactions": {
+      "story": "De « Tu es là ? » à la pause thé en quatre stickers.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Une minute ?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Tu es là ?"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Frappe frénétique"
+        },
+        {
+          "side": "right",
+          "text": "Quel long message…"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Pluie intérieure"
+        }
+      ]
     }
   },
   "de": {
@@ -3117,6 +5637,426 @@
           "side": "left",
           "sticker": 2,
           "alt": "Verlegen das Gesicht verstecken"
+        }
+      ]
+    },
+    "moo-talk": {
+      "story": "BerryMoo hat deinen Morgengruß schon getippt.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Schon wach?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Guten Morgen"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Verstanden"
+        },
+        {
+          "side": "right",
+          "text": "Dein Frühstück wartet."
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Okay"
+        }
+      ]
+    },
+    "moo-ink": {
+      "story": "Ein Nicken von BerryMoo heißt Ja.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Schon wach?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Guten Morgen"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Verstanden"
+        },
+        {
+          "side": "right",
+          "text": "Dein Frühstück wartet."
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Okay"
+        }
+      ]
+    },
+    "moo-plush": {
+      "story": "Eine Umarmung, eingenäht in ein Plüschkälbchen.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Schon wach?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Guten Morgen"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Verstanden"
+        },
+        {
+          "side": "right",
+          "text": "Dein Frühstück wartet."
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Okay"
+        }
+      ]
+    },
+    "moo-pixel": {
+      "story": "Mit Milchtee hüpft BerryMoo von der Webseite in den Chat.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Schon wach?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Guten Morgen"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Verstanden"
+        },
+        {
+          "side": "right",
+          "text": "Dein Frühstück wartet."
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Okay"
+        }
+      ]
+    },
+    "moo-loop": {
+      "story": "Winken, salutieren, verbeugen. Standbilder der Animationen.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Morgen!"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Winken"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Salutieren"
+        },
+        {
+          "side": "right",
+          "text": "Ich zähle auf dich."
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Verbeugung"
+        }
+      ]
+    },
+    "kitten-scenes": {
+      "story": "Erster Termin im vollen Katzenkalender ist ein Lob für dich.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Bereit für die Bühne?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Daumen hoch"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Auftritt"
+        },
+        {
+          "side": "right",
+          "text": "Noch eine Sache!"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Pfote hoch"
+        }
+      ]
+    },
+    "kitten-motion": {
+      "story": "Raus aus dem Karton, Pfote hoch! Standbilder der Animationen.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Bereit für die Bühne?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Daumen hoch"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Auftritt"
+        },
+        {
+          "side": "right",
+          "text": "Noch eine Sache!"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Pfote hoch"
+        }
+      ]
+    },
+    "fortune": {
+      "story": "Am Zahltag erwacht der Warenkorb. Am Monatsende gibt’s Instantnudeln.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Zahltag?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Warten aufs Gehalt"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Geld da"
+        },
+        {
+          "side": "right",
+          "text": "Das spare ich!"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Geld festhalten"
+        }
+      ]
+    },
+    "spring-show": {
+      "story": "Mit Schäfchentasche im Stau bleibt Zeit für rote Umschläge.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Frohes neues Jahr!"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Neujahrsgruß"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Glück im Jahr der Ziege"
+        },
+        {
+          "side": "right",
+          "text": "Dir auch viel Glück!"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Wohlstand"
+        }
+      ]
+    },
+    "workday": {
+      "story": "Der Wecker klingelt zum dritten Mal. Nur noch fünf Minuten!",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Wann kommst du?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Guten Morgen"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Noch fünf Minuten"
+        },
+        {
+          "side": "right",
+          "text": "Bin unterwegs!"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Unterwegs"
+        }
+      ]
+    },
+    "requirements": {
+      "story": "Nur eine Kleinigkeit, und schon rollt die Liste bis auf den Flur.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Noch ein Wunsch?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Anfrage"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Ganz einfach"
+        },
+        {
+          "side": "right",
+          "text": "Nur ein kleiner!"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Kleine Änderung"
+        }
+      ]
+    },
+    "red-packets": {
+      "story": "Nur ein Cent im Umschlag. Auch das ist Liebe!",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Frohes neues Jahr!"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Neujahrsgruß"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Glück im Jahr der Ziege"
+        },
+        {
+          "side": "right",
+          "text": "Dir auch viel Glück!"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Wohlstand"
+        }
+      ]
+    },
+    "revision": {
+      "story": "Zweierlei Lila. Schon eine halbe Stunde sucht der Geist den Unterschied.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Briefing gelesen?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Auftrag erhalten"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Ratlos"
+        },
+        {
+          "side": "right",
+          "text": "Gibt es Beispiele?"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Frage nach Beispielen"
+        }
+      ]
+    },
+    "overtime": {
+      "story": "Bei Sonnenaufgang kommt die Antwort. „Nehmen wir doch die erste Version.“",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Noch eine Korrektur?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Keine Raketenwissenschaft"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Dicke ändern"
+        },
+        {
+          "side": "right",
+          "text": "Gut. Die letzte."
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Lächeln unter Tränen"
+        }
+      ]
+    },
+    "reactions": {
+      "story": "Von „Noch da?“ bis zur Teepause in vier Stickern.",
+      "messages": [
+        {
+          "side": "left",
+          "text": "Kurz Zeit?"
+        },
+        {
+          "side": "right",
+          "sticker": 0,
+          "alt": "Da?"
+        },
+        {
+          "side": "left",
+          "sticker": 1,
+          "alt": "Wild tippen"
+        },
+        {
+          "side": "right",
+          "text": "Was für eine lange Nachricht…"
+        },
+        {
+          "side": "right",
+          "sticker": 2,
+          "alt": "Regenstimmung"
         }
       ]
     }

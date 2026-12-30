@@ -104,6 +104,24 @@ class Gallery(unittest.TestCase):
                 self.assertIn('property="og:image"', html)
                 self.assertIn('data-share-album', html)
 
+    def test_gallery_additions(self):
+        for lang in build.COPY:
+            index = build.render(lang, "stickers/")
+            for key, (character, count) in build.ADDITIONS.items():
+                route = f"stickers/{key}/"
+                album = build.render(lang, route)
+                for page in (index, build.render(lang, f"characters/{character}/")):
+                    self.assertIn(f'href="/{lang}/{route}"', page)
+                    self.assertIn(f'/art/{key}-cover.jpg', page)
+                self.assertIn(f'/art/{key}.jpg', album)
+                self.assertTrue((build.OUT / "art" / f"chat-{key}.webp").is_file())
+                self.assertEqual(album.count('class="install '), int(key == "fortune"))
+                if key == "fortune":
+                    self.assertIn("https://t.me/addstickers/BerryUIKIFortuneDiary_NoText_by_BerryUIKI_bot", album)
+                self.assertNotIn(".zip", album)
+                if count == 4:
+                    self.assertIn('height="514"', album)
+
     def test_conversations(self):
         for lang in build.COPY:
             for key in build.ALBUMS:

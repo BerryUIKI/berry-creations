@@ -151,3 +151,13 @@ nav{flex-wrap:wrap;gap:10px 22px}
 .phones img{height:clamp(174px,51vw,510px);object-fit:contain;background:var(--purple)}
 .phones span{position:static;background:none;color:inherit;padding:10px 4px;font:600 clamp(12px,1.8vw,16px)/1.35 system-ui;overflow-wrap:anywhere}
 .phones button:nth-child(2) img{background:var(--pink)}
+
+/* Keep all character shortcuts readable, including long localized names. */
+.berrymoo .face{background-image:url(/art/moo-ink-cover.jpg);background-position:7% 48%;background-size:252px auto}
+.kitten .face{background-image:url(/art/kitten-scenes-cover.jpg);background-position:7% 48%;background-size:252px auto}
+.figure.berrymoo{background:#ffe7c8;color:#58321c}
+.figure.kitten{background:#d9f4e8;color:#23483e}
+.figures{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px}
+.figures .figure{padding:12px;gap:10px;font-size:17px;justify-content:center;overflow-wrap:anywhere}
+.figure .face{flex-shrink:0}
+@media(max-width:800px){.figures{grid-template-columns:repeat(2,minmax(0,1fr))}.figures .figure{font-size:15px;padding:10px 4px}}
